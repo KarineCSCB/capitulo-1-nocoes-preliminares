@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Capítulo 1 – Noções Preliminares · Aula Animada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary{ min-height:2.25rem; }
+  body{ padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+  :root{
+    --bg:#eef0fa; --bg2:#e2e6f7; --card:#ffffff; --ink:#1c2340; --muted:#5a6285;
+    --line:#d4d9ef; --indigo:#4f46e5; --indigo-d:#3730a3; --teal:#0b8585; --teal-bg:#e0f4f2;
+    --amber:#b45309; --amber-bg:#fdf0dc; --rose:#be3455; --rose-bg:#fde8ee;
+    --green:#1e7d46; --green-bg:#e2f4e8; --violet:#7c3aed;
+    --shadow:0 10px 30px rgba(28,35,64,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10122a; --bg2:#171a38; --card:#1d2042; --ink:#eef0ff; --muted:#aab1d6;
+      --line:#343a68; --indigo:#8b85ff; --indigo-d:#b3aeff; --teal:#4fd1c5; --teal-bg:#123c3c;
+      --amber:#f5b04c; --amber-bg:#42320f; --rose:#fb7d9c; --rose-bg:#47202e;
+      --green:#6fe3a1; --green-bg:#14382a; --violet:#c4b5fd;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);min-height:100vh}
+  h1,h2,h3,.sora{font-family:"Sora",sans-serif}
+  .hand{font-family:"Caveat",cursive}
+  .wrap{max-width:780px;margin:0 auto;padding:14px 16px 40px}
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);padding:10px 0 8px}
+  .toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chip{font-size:.78rem;font-weight:700;letter-spacing:.02em;background:var(--indigo);color:#fff;border-radius:999px;padding:5px 12px}
+  .chip.sec{background:var(--card);color:var(--indigo-d);border:1.5px solid var(--line)}
+  .toprow .spacer{flex:1}
+  .iconbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem}
+  .iconbtn:hover{border-color:var(--indigo)}
+  .progress{height:10px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+  .progress > div{height:100%;width:0%;background:linear-gradient(90deg,var(--indigo),var(--teal));border-radius:99px;transition:width .5s ease}
+  .steplabel{font-size:.82rem;color:var(--muted);margin-top:6px;font-weight:700}
+  /* Steps */
+  .step{display:none}
+  .step.active{display:block;animation:enter .45s ease both}
+  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .step.active{animation:none} *{transition:none!important} }
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px;margin-top:14px}
+  .sec-tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+  .card h2{margin:2px 0 10px;font-size:1.55rem;line-height:1.2}
+  .card h3{margin:18px 0 8px;font-size:1.08rem}
+  .card p{line-height:1.65;margin:8px 0;font-size:1.02rem}
+  .lead{font-size:1.1rem}
+  .formal{background:color-mix(in srgb, var(--indigo) 7%, var(--card));border:1.5px solid var(--indigo);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .formal .ft{font-family:"Sora";font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo-d);margin-bottom:6px}
+  .formal p{margin:4px 0}
+  .vida{background:var(--teal-bg);border-radius:14px;padding:14px 16px;margin:14px 0;border:1.5px dashed var(--teal)}
+  .vida .ft{font-family:"Sora";font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+  .vida p{margin:4px 0}
+  .cuidado{background:var(--amber-bg);border-radius:14px;padding:12px 16px;margin:14px 0;border-left:6px solid var(--amber)}
+  .cuidado p{margin:2px 0}
+  .math{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+  .formula{display:block;text-align:center;font-family:Georgia,serif;font-size:1.2rem;padding:10px 6px;margin:10px 0;background:color-mix(in srgb, var(--ink) 4%, transparent);border-radius:10px}
+  .hand-note{font-family:"Caveat",cursive;font-size:1.45rem;color:var(--indigo-d);line-height:1.25}
+  /* Stage / animation area */
+  .stage{background:color-mix(in srgb, var(--ink) 3%, var(--card));border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+  .stage-title{font-family:"Sora";font-weight:700;font-size:.92rem;margin-bottom:10px}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;min-height:44px}
+  .btn:hover{border-color:var(--indigo)}
+  .btn.sel{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .btn.teal.sel{background:var(--teal);border-color:var(--teal)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .verdict{border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.5;margin-top:10px;display:none}
+  .verdict.show{display:block;animation:enter .35s ease both}
+  .verdict.ok{background:var(--green-bg);color:var(--green)}
+  .verdict.bad{background:var(--rose-bg);color:var(--rose)}
+  .verdict.info{background:color-mix(in srgb, var(--indigo) 10%, var(--card));color:var(--indigo-d)}
+  /* Quiz */
+  .quiz{margin:16px 0 4px}
+  .quiz .q{font-weight:700;font-size:1.05rem;margin-bottom:10px;line-height:1.5}
+  .opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;font-family:inherit;font-size:1rem;line-height:1.45;min-height:48px;color:var(--ink)}
+  .opt:hover{border-color:var(--indigo)}
+  .opt.right{border-color:var(--green);background:var(--green-bg);font-weight:700}
+  .opt.wrong{border-color:var(--rose);background:var(--rose-bg)}
+  .feedback{display:none;border-radius:12px;padding:12px 14px;line-height:1.55;margin-top:10px}
+  .feedback.show{display:block;animation:enter .35s ease both}
+  .feedback.ok{background:var(--green-bg)}
+  .feedback.bad{background:var(--rose-bg)}
+  /* Nav */
+  .nav{display:flex;gap:10px;margin-top:18px;align-items:stretch}
+  .nav button{flex:1;border-radius:14px;padding:14px;font-family:"Sora";font-weight:800;font-size:1rem;cursor:pointer;min-height:52px}
+  .btn-back{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .btn-next{background:var(--indigo);border:1.5px solid var(--indigo);color:#fff}
+  .btn-next:disabled{opacity:.4}
+  .btn-back:disabled{opacity:.35}
+  /* Index overlay */
+  .overlay{position:fixed;inset:0;background:rgba(10,12,30,.55);z-index:50;display:none;padding:18px;overflow:auto}
+  .overlay.open{display:block}
+  .sheet{background:var(--card);color:var(--ink);max-width:640px;margin:24px auto;border-radius:18px;padding:20px}
+  .sheet h3{margin-top:0}
+  .idx-group{font-family:"Sora";font-weight:800;color:var(--teal);margin:16px 0 6px;font-size:.9rem}
+  .idx-item{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:11px 4px;cursor:pointer;font-family:inherit;font-size:.98rem;color:var(--ink);min-height:44px}
+  .idx-item.cur{font-weight:800;color:var(--indigo-d)}
+  .idx-item .n{display:inline-block;min-width:30px;color:var(--muted);font-weight:700}
+  /* SVG scenes */
+  svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+  .token-dot{transition:all .8s cubic-bezier(.5,0,.2,1)}
+  .arr-line{transition:opacity .4s, stroke .4s}
+  /* composition stepper */
+  .comp-track{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .setbox{border:2px solid var(--indigo);border-radius:14px;padding:10px 12px;min-width:86px;text-align:center;background:var(--card)}
+  .setbox .sb-t{font-family:"Sora";font-weight:800;font-size:.8rem;color:var(--indigo-d)}
+  .setbox .sb-v{font-size:1.35rem;font-weight:800;margin-top:2px}
+  .comp-arrow{font-size:1.3rem;color:var(--muted);font-weight:800;text-align:center}
+  .comp-arrow small{display:block;font-size:.72rem;font-family:"Sora"}
+  /* mod lab */
+  .numgrid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .numchip{border:2px solid var(--line);background:var(--card);border-radius:12px;width:52px;height:52px;font-size:1.15rem;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .classbox{border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.5}
+  /* reveal steps */
+  .reveal-step{display:none;border-left:4px solid var(--teal);padding:8px 12px;margin:10px 0;background:color-mix(in srgb, var(--teal) 6%, transparent);border-radius:0 10px 10px 0;line-height:1.6}
+  .reveal-step.show{display:block;animation:enter .35s ease both}
+  .checklist{list-style:none;padding:0;margin:10px 0}
+  .checklist li{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;line-height:1.5;background:var(--card)}
+  .checklist li b{color:var(--indigo-d)}
+  input[type=range]{width:100%;min-height:36px;accent-color:var(--indigo)}
+  .big-emoji{font-size:2rem;line-height:1}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:560px){ .twocol{grid-template-columns:1fr} .card h2{font-size:1.35rem} }
+  .kbd-note{font-size:.88rem;color:var(--muted)}
+  table.mini{border-collapse:collapse;width:100%;margin:10px 0;font-size:.98rem}
+  table.mini th,table.mini td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;line-height:1.45}
+  table.mini th{background:color-mix(in srgb, var(--indigo) 8%, var(--card));font-family:"Sora";font-size:.88rem}
+  /* ===== MODO JOGO ===== */
+  .gamehud{background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;margin-top:10px}
+  .hudrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .hudstat{flex:1;min-width:86px;text-align:center;background:color-mix(in srgb, var(--indigo) 6%, var(--card));border:1.5px solid var(--line);border-radius:12px;padding:8px 6px}
+  .hudstat b{display:block;font-family:"Sora";font-size:1.15rem;line-height:1}
+  .hudstat span{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .xpbar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+  .xpbar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--amber),var(--teal));transition:width .6s ease;border-radius:99px}
+  .seals{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .seal{font-size:.78rem;font-weight:700;border:1.5px dashed var(--line);color:var(--muted);border-radius:999px;padding:6px 10px;background:var(--card);opacity:.55}
+  .seal.on{opacity:1;border-style:solid;border-color:var(--amber);background:var(--amber-bg);color:var(--ink)}
+  .simples{background:var(--green-bg);border-radius:14px;padding:14px 16px;margin:14px 0;border:1.5px solid var(--green)}
+  .simples .ft{font-family:"Sora";font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+  .simples p{margin:4px 0}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:80;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:800;font-family:"Sora";box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .35s ease;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .scorebox{background:linear-gradient(135deg,color-mix(in srgb, var(--indigo) 12%, var(--card)),color-mix(in srgb, var(--teal) 12%, var(--card)));border:2px solid var(--indigo);border-radius:16px;padding:16px;margin:16px 0;text-align:center}
+  .scorebox b{font-family:"Sora";font-size:1.3rem}
+  .mission{background:var(--amber-bg);border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:700;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="toprow">
+      <span class="chip">CAPÍTULO 1</span>
+      <span class="chip sec">Estruturas Algébricas</span>
+      <span class="spacer"></span>
+      <button class="iconbtn" id="btnIndex" type="button">☰ Índice</button>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progFill"></div></div>
+    <div class="steplabel" id="stepLabel">Passo 1</div>
+    <div class="gamehud" aria-label="Progresso do jogo">
+      <div class="hudrow">
+        <div class="hudstat"><b id="hudXP">0 XP</b><span>Pontos</span></div>
+        <div class="hudstat"><b id="hudLevel">Nível 1</b><span>Seu nível</span></div>
+        <div class="hudstat"><b id="hudStars">⭐ 0/11</b><span>Desafios</span></div>
+        <div class="hudstat"><b id="hudPct">0%</b><span>Do capítulo</span></div>
+      </div>
+      <div class="xpbar" aria-hidden="true"><div id="xpFill"></div></div>
+      <div class="seals" id="sealRow">
+        <span class="seal" data-seal="0">🚀 Partida</span>
+        <span class="seal" data-seal="8">🧭 Funções</span>
+        <span class="seal" data-seal="11">🔗 Composição</span>
+        <span class="seal" data-seal="16">↩️ Inversas</span>
+        <span class="seal" data-seal="21">🎯 Equivalência</span>
+        <span class="seal" data-seal="25">🏆 Capítulo 1</span>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="gameToast" role="status" aria-live="polite"></div>
+
+  <!-- ============ PASSO 1 · BOAS-VINDAS ============ -->
+  <section class="step" data-title="Boas-vindas: o mapa do capítulo">
+    <div class="card">
+      <span class="sec-tag">Noções Preliminares · Modo jogo</span>
+      <h2>Uma aventura em 26 fases: as ferramentas da Álgebra 🧭</h2>
+      <div class="mission">🎮 <b>Como jogar:</b> avance fase por fase, mexa nas animações, responda aos mini-desafios e colecione <b>XP, estrelas ⭐ e selos</b>. Errou? Sem problema — leia a dica e <b>tente de novo</b>. Cada acerto vale <b>+20 XP</b>, cada laboratório explorado vale <b>+10 XP</b> e cada passo de demonstração revelado vale <b>+5 XP</b>.</div>
+      <div class="simples"><div class="ft">Em palavras simples</div><p>Antes de estudar grupos, anéis e corpos, você precisa de três ferramentas bem afiadas: <b>funções</b> (ligar coisas), <b>inversas</b> (desfazer caminhos) e <b>relações de equivalência</b> (agrupar o que é parecido para o nosso objetivo). É só isso — e vamos construir cada ferramenta devagar, uma ideia por tela.</p></div>
+      <p class="lead">Grupos, anéis e corpos — os temas dos próximos capítulos — são construídos com três ferramentas: <b>funções</b>, <b>inversas</b> e <b>relações de equivalência</b>. Este capítulo instala essas três ferramentas na sua caixa, uma de cada vez.</p>
+      <div class="stage">
+        <div class="stage-title">O mapa da nossa aula (toque em um bloco para ir direto)</div>
+        <div class="btnrow">
+          <button class="btn" type="button" data-goto="1">1.1 · Funções<br><small>injetiva, sobrejetiva, bijetiva, composição</small></button>
+          <button class="btn" type="button" data-goto="13">1.2 · Inversas laterais<br><small>desfazer pela esquerda e pela direita</small></button>
+          <button class="btn" type="button" data-goto="17">1.3 · Relações de equivalência<br><small>classes e partições</small></button>
+          <button class="btn" type="button" data-goto="23">1.4 · Exercícios guiados<br><small>treino guiado passo a passo</small></button>
+        </div>
+      </div>
+      <p>Em cada tela: <b>uma ideia só</b>, uma animação para mexer, um exemplo da vida real e uma perguntinha rápida. Avance no seu ritmo com o botão <b>Continuar ▶</b>.</p>
+      <p class="hand-note">Dica: não decore a definição — brinque com a animação até a definição virar óbvia. ✍️</p>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 2 · O QUE É FUNÇÃO ============ -->
+  <section class="step" data-title="1.1 · O que é uma função?">
+    <div class="card">
+      <span class="sec-tag">1.1 · Definição de função</span>
+      <h2>Função: cada entrada tem <u>exatamente uma</u> saída</h2>
+      <div class="simples"><div class="ft">Primeiro, a ideia simples</div><p>Imagine uma máquina com botões. Você aperta <b>um</b> botão e sai <b>um</b> resultado. Nunca zero, nunca dois ao mesmo tempo. Função é exatamente essa máquina confiável: <b>toda entrada tem saída, e só uma</b>.</p></div>
+      <div class="formal">
+        <div class="ft">Definição</div>
+        <p>Dados dois conjuntos <span class="math">A</span> e <span class="math">B</span>, uma <b>função</b> <span class="math">f : A → B</span> é uma correspondência que associa a <b>cada</b> elemento de <span class="math">A</span> um <b>único</b> elemento de <span class="math">B</span>. Escrevemos <span class="math">b = f(a)</span>.</p>
+        <p><b>Domínio</b>: <span class="math">D(f) = A</span> &nbsp;·&nbsp; <b>Contradomínio</b>: <span class="math">CD(f) = B</span> &nbsp;·&nbsp; <b>Imagem</b>: <span class="math">Im(f) = { b ∈ B | existe a ∈ A com f(a) = b }</span>.</p>
+      </div>
+      <p>Leia a definição como duas regras de ouro:</p>
+      <p>✅ <b>Regra 1 — Ninguém fica de fora:</b> todo elemento do domínio precisa ter uma saída.<br>
+      ✅ <b>Regra 2 — Ninguém tem duas saídas:</b> cada elemento do domínio tem <b>uma só</b> saída.</p>
+      <div class="vida">
+        <div class="ft">Na vida real · a máquina de suco</div>
+        <p>Pense numa máquina: você aperta <b>um</b> botão (entrada) e sai <b>um</b> copo (saída). Se um botão não produz nada, ou produz suco e refrigerante ao mesmo tempo, a máquina está quebrada — não é uma “função” confiável.</p>
+      </div>
+      <p class="hand-note">Função = correspondência sem exceção e sem ambiguidade.</p>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 3 · LAB CADEIRAS 1 ============ -->
+  <section class="step" data-title="1.1 · Laboratório: pessoas e cadeiras">
+    <div class="card">
+      <span class="sec-tag">1.1 · Exemplo 1</span>
+      <h2>Laboratório: pessoas 👥 e cadeiras 🪑</h2>
+      <p>Nosso exemplo de abertura: <span class="math">P</span> = conjunto de pessoas, <span class="math">C</span> = conjunto de cadeiras, e <span class="math">f(p) =</span> a cadeira onde <span class="math">p</span> está sentada. <b>Troque o cenário</b> e observe quando <span class="math">f</span> é (ou não é) função:</p>
+      <div class="stage">
+        <div class="stage-title">Cenário da sala</div>
+        <div class="btnrow" id="chairBtns">
+          <button class="btn sel" type="button" data-scene="ok">Cada um na sua cadeira</button>
+          <button class="btn" type="button" data-scene="standing">Uma pessoa de pé</button>
+          <button class="btn" type="button" data-scene="two">Uma pessoa em 2 cadeiras</button>
+        </div>
+        <svg id="chairSvg" viewBox="0 0 340 210" width="100%" role="img" aria-label="Diagrama de pessoas ligadas a cadeiras por setas"></svg>
+        <div class="verdict" id="chairVerdict"></div>
+      </div>
+      <div class="cuidado"><p>⚠️ <b>Detalhe que cai em prova:</b> a cadeira pode sobrar vazia — isso <b>não</b> quebra a função. Quem não pode ficar sem cadeira é a <b>pessoa</b> (elemento do domínio).</p></div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 4 · QUIZ FUNÇÃO ============ -->
+  <section class="step" data-title="1.1 · Verificação: é função?">
+    <div class="card">
+      <span class="sec-tag">1.1 · Verificação rápida</span>
+      <h2>Teste o seu olhar 👀</h2>
+      <div class="quiz" data-quiz>
+        <p class="q">Numa correspondência de A = {1, 2, 3} em B = {a, b}, temos 1→a, 2→a, 3→b. Isso é uma função?</p>
+        <button class="opt" type="button" data-ok="1">Sim. Cada elemento de A tem exatamente uma imagem — repetir a imagem “a” é permitido.</button>
+        <button class="opt" type="button">Não, porque o elemento “a” foi usado duas vezes.</button>
+        <button class="opt" type="button">Não, porque sobrou elemento em B sem ser usado.</button>
+        <div class="feedback ok">✅ <b>Isso!</b> A regra fala do <b>domínio</b>: cada entrada, uma única saída. Dois elementos diferentes podem ter a <i>mesma</i> imagem — isso só vai importar quando falarmos de <b>injetividade</b> (próximas telas).</div>
+        <div class="feedback bad">❌ <b>Quase!</b> Repare: a definição só exige que <b>cada elemento do domínio</b> tenha <b>uma única</b> imagem. Imagem repetida e elemento do contradomínio sem uso <b>não</b> quebram a função.</div>
+      </div>
+      <div class="quiz" data-quiz>
+        <p class="q">E a correspondência 1→a, 2→b, 3→a e também 3→b (o 3 aponta para dois lugares)?</p>
+        <button class="opt" type="button">É função, porque todos os elementos de A aparecem.</button>
+        <button class="opt" type="button" data-ok="1">Não é função: o elemento 3 tem duas imagens, violando a Regra 2 (unicidade).</button>
+        <button class="opt" type="button">É função, porque B só tem dois elementos.</button>
+        <div class="feedback ok">✅ <b>Perfeito!</b> É como a pessoa sentada em duas cadeiras ao mesmo tempo no laboratório: um elemento do domínio com duas saídas ⇒ <b>não é função</b>.</div>
+        <div class="feedback bad">❌ <b>Reveja a Regra 2:</b> cada elemento do domínio deve ter <b>um único</b> elemento associado. O 3 está associado a dois — logo, não é função.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 5 · DOMÍNIO/IMAGEM LAB ============ -->
+  <section class="step" data-title="1.1 · Domínio, contradomínio e imagem">
+    <div class="card">
+      <span class="sec-tag">1.1 · Domínio, contradomínio, imagem</span>
+      <h2>Quem é quem no diagrama de setas</h2>
+      <p><b>Toque em um elemento de A</b> e siga a seta animada: você verá a imagem dele e como a <span class="math">Im(f)</span> vai se formando dentro do contradomínio.</p>
+      <div class="stage">
+        <div class="stage-title">f : A → B &nbsp;·&nbsp; toque nos elementos de A</div>
+        <svg id="arrowSvg" viewBox="0 0 340 230" width="100%" role="img" aria-label="Diagrama de setas entre os conjuntos A e B"></svg>
+        <div class="verdict info" id="arrowInfo">Toque em 1, 2, 3 ou 4 para ver f dele.</div>
+      </div>
+      <table class="mini">
+        <tr><th>Nome</th><th>O que é</th><th>Neste exemplo</th></tr>
+        <tr><td><b>Domínio</b> D(f)</td><td>De onde as setas saem</td><td>A = {1, 2, 3, 4}</td></tr>
+        <tr><td><b>Contradomínio</b> CD(f)</td><td>Onde as setas podem chegar</td><td>B = {a, b, c, d, e}</td></tr>
+        <tr><td><b>Imagem</b> Im(f)</td><td>Onde as setas de fato chegam</td><td>{a, b, c} — repare: <b>d</b> e <b>e</b> ficaram de fora!</td></tr>
+      </table>
+      <div class="vida">
+        <div class="ft">Na vida real · cardápio x pedidos</div>
+        <p>O <b>cardápio</b> é o contradomínio (tudo o que poderia ser pedido). Os pratos que <b>realmente saíram</b> da cozinha hoje formam a imagem. Prato no cardápio que ninguém pediu = elemento fora da imagem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 6 · INJETIVA ============ -->
+  <section class="step" data-title="1.1 · Função injetiva">
+    <div class="card">
+      <span class="sec-tag">1.1 · Injetividade</span>
+      <h2>Injetiva: ninguém divide a mesma saída</h2>
+      <div class="simples"><div class="ft">Primeiro, a ideia simples</div><p>É como ter um guarda-volumes onde <b>cada pessoa recebe uma gaveta só sua</b>. Nunca duas pessoas dividem a mesma gaveta. Se as saídas nunca se repetem, a função é injetiva.</p></div>
+      <div class="formal">
+        <div class="ft">Definição</div>
+        <p><span class="math">f : A → B</span> é <b>injetiva</b> quando elementos diferentes do domínio têm imagens diferentes:</p>
+        <span class="formula">a₁ ≠ a₂ &nbsp;⇒&nbsp; f(a₁) ≠ f(a₂)</span>
+        <p>Na forma contrapositiva (a que mais usamos nas provas): <span class="math">f(a₁) = f(a₂) ⇒ a₁ = a₂</span>.</p>
+      </div>
+      <p>Volte às cadeiras: <span class="math">f</span> é injetiva quando <b>nenhuma cadeira recebe duas pessoas</b> — cada cadeira, no máximo uma pessoa.</p>
+      <div class="vida">
+        <div class="ft">Na vida real · CPF no cadastro</div>
+        <p>A função <b>pessoa ↦ CPF</b> é injetiva: duas pessoas diferentes <b>nunca</b> têm o mesmo CPF. É exatamente por isso que sistemas de cadastro usam o CPF para identificar você sem confusão — a injetividade é o que garante “sem homônimos”.</p>
+      </div>
+      <div class="quiz" data-quiz>
+        <p class="q">A função “aluno ↦ número de matrícula” numa escola é injetiva?</p>
+        <button class="opt" type="button" data-ok="1">Sim: alunos diferentes têm matrículas diferentes.</button>
+        <button class="opt" type="button">Não: pode haver aluno sem matrícula.</button>
+        <button class="opt" type="button">Não dá para saber nada sobre ela.</button>
+        <div class="feedback ok">✅ <b>Sim!</b> Matrícula foi criada justamente para ser um identificador único: <span class="math">f(a₁) = f(a₂)</span> só acontece se <span class="math">a₁ = a₂</span>. Injetividade pura.</div>
+        <div class="feedback bad">❌ <b>Pense no CPF:</b> matrícula é um código único por aluno. Se dois alunos tivessem a mesma, o sistema entraria em colapso — logo, alunos diferentes ⇒ matrículas diferentes: <b>injetiva</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 7 · SOBREJETIVA ============ -->
+  <section class="step" data-title="1.1 · Função sobrejetiva">
+    <div class="card">
+      <span class="sec-tag">1.1 · Sobrejetividade</span>
+      <h2>Sobrejetiva: nenhuma saída fica sobrando</h2>
+      <div class="simples"><div class="ft">Primeiro, a ideia simples</div><p>Pense num estacionamento lotado: <b>todas as vagas foram ocupadas</b>. Não importa se algum carro trouxe mais gente — o que importa é que nenhuma vaga ficou vazia. Isso é sobrejetiva: <b>todo destino é atingido</b>.</p></div>
+      <div class="formal">
+        <div class="ft">Definição</div>
+        <p><span class="math">f : A → B</span> é <b>sobrejetiva</b> quando <span class="math">Im(f) = B</span>, isto é, imagem e contradomínio <b>coincidem</b>: todo elemento de <span class="math">B</span> é imagem de algum elemento de <span class="math">A</span>.</p>
+      </div>
+      <p>Nas cadeiras: <span class="math">f</span> é sobrejetiva quando <b>todas as cadeiras estão ocupadas</b> — nenhuma vazia. Repare que aqui podem até sentar duas pessoas numa cadeira: a sobrejetividade não proíbe isso (quem proíbe é a injetividade!).</p>
+      <div class="stage">
+        <div class="stage-title">Brinque: mude o número de pessoas para 3 cadeiras</div>
+        <div class="btnrow" id="surjBtns">
+          <button class="btn" type="button" data-n="2">2 pessoas</button>
+          <button class="btn sel" type="button" data-n="3">3 pessoas</button>
+          <button class="btn" type="button" data-n="5">5 pessoas</button>
+        </div>
+        <div id="surjScene" style="font-size:1.6rem;letter-spacing:.2em;text-align:center;padding:8px 0" aria-hidden="true"></div>
+        <div class="verdict" id="surjVerdict"></div>
+      </div>
+      <div class="vida">
+        <div class="ft">Na vida real · assentos do ônibus</div>
+        <p>A função “passageiro ↦ assento” num ônibus com lotação exata é sobrejetiva: <b>todo assento ocupado</b>. Se sobra assento vazio, a função continua existindo — só não é sobrejetiva.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 8 · BIJETIVA ============ -->
+  <section class="step" data-title="1.1 · Função bijetiva">
+    <div class="card">
+      <span class="sec-tag">1.1 · Bijetividade</span>
+      <h2>Bijetiva: casamento perfeito 1 a 1 💍</h2>
+      <div class="formal">
+        <div class="ft">Definição</div>
+        <p><span class="math">f</span> é <b>bijetiva</b> se é <b>ao mesmo tempo</b> injetiva e sobrejetiva: cada elemento de <span class="math">B</span> é imagem de <b>exatamente um</b> elemento de <span class="math">A</span>.</p>
+      </div>
+      <p>Nas cadeiras: número de pessoas = número de cadeiras, cada pessoa na sua, nenhuma cadeira vazia e nenhuma dividida. É a situação do primeiro cenário do laboratório!</p>
+      <table class="mini">
+        <tr><th>Tipo</th><th>Pergunta-chave</th><th>Cadeiras</th></tr>
+        <tr><td><b>Injetiva</b></td><td>Imagens se repetem?</td><td>Nenhuma cadeira com 2 pessoas</td></tr>
+        <tr><td><b>Sobrejetiva</b></td><td>Sobra alguém em B?</td><td>Nenhuma cadeira vazia</td></tr>
+        <tr><td><b>Bijetiva</b></td><td>As duas coisas?</td><td>Correspondência perfeita 1–1</td></tr>
+      </table>
+      <div class="vida">
+        <div class="ft">Na vida real · dança das cadeiras (sem eliminação!)</div>
+        <p>Numa festa com 10 convidados e 10 cadeiras, todos sentados um em cada cadeira: bijeção. Também é bijetiva a função <b>convidado ↦ crachá numerado</b> quando cada número sai exatamente uma vez — é assim que sorteios honestos funcionam.</p>
+      </div>
+      <div class="quiz" data-quiz>
+        <p class="q">Se |A| = 5 e |B| = 3 (conjuntos finitos), pode existir uma função bijetiva f : A → B?</p>
+        <button class="opt" type="button">Sim, basta caprichar na escolha das setas.</button>
+        <button class="opt" type="button" data-ok="1">Não: bijeção exige |A| = |B|. Com 5 entradas e 3 saídas, alguma imagem se repetiria (não injetiva).</button>
+        <button class="opt" type="button">Sim, se ela for sobrejetiva já está bom.</button>
+        <div class="feedback ok">✅ <b>Correto!</b> Pelo princípio da casa dos pombos: 5 pessoas para 3 cadeiras forçam uma cadeira dividida ⇒ não injetiva ⇒ não bijetiva. Para conjuntos finitos, bijeção só com o mesmo número de elementos.</div>
+        <div class="feedback bad">❌ <b>Cuidado:</b> com mais elementos no domínio do que no contradomínio, duas entradas são obrigadas a dividir a mesma saída (casa dos pombos). Sem injetividade, sem bijeção.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 9 · x^n ============ -->
+  <section class="step" data-title="1.1 · Exemplo: f(x) = xⁿ">
+    <div class="card">
+      <span class="sec-tag">1.1 · Exemplo 2</span>
+      <h2>O exemplo clássico: <span class="math">f(x) = xⁿ</span> em ℝ → ℝ</h2>
+      <p>Veja: <span class="math">f(x) = xⁿ</span> é <b>bijetiva se, e somente se, n é ímpar</b>. Use o controle e veja o gráfico mudar:</p>
+      <div class="stage">
+        <div class="stage-title">Escolha o expoente n</div>
+        <div class="btnrow" id="powBtns">
+          <button class="btn" type="button" data-n="1">n = 1 · f(x)=x</button>
+          <button class="btn sel" type="button" data-n="2">n = 2 · f(x)=x²</button>
+          <button class="btn" type="button" data-n="3">n = 3 · f(x)=x³</button>
+          <button class="btn" type="button" data-n="4">n = 4 · f(x)=x⁴</button>
+        </div>
+        <svg id="powSvg" viewBox="0 0 340 220" width="100%" role="img" aria-label="Gráfico da função potência"></svg>
+        <div class="verdict" id="powVerdict"></div>
+      </div>
+      <p><b>n par:</b> <span class="math">f(−a) = (−a)ⁿ = aⁿ = f(a)</span> — por exemplo <span class="math">f(−2) = f(2) = 4</span> ⇒ <b>não injetiva</b>. E como <span class="math">xⁿ ≥ 0</span>, nenhum negativo é atingido ⇒ <b>não sobrejetiva</b>.</p>
+      <p><b>n ímpar:</b> <span class="math">aⁿ = bⁿ ⇒ a = b</span> (injetiva) e todo <span class="math">b ∈ ℝ</span> tem raiz n-ésima real <span class="math">a = ⁿ√b</span> com <span class="math">f(a) = b</span> (sobrejetiva). Logo, <b>bijetiva</b>. ✨</p>
+      <div class="vida">
+        <div class="ft">Na vida real · temperatura e “desfazer”</div>
+        <p>Funções bijetivas são as que dá para <b>desfazer sem perder informação</b>: converter °C ↔ °F é bijeção (por isso existe fórmula de volta exata). Já “elevar ao quadrado” perde o sinal: de 4 não dá para saber se veio de 2 ou de −2.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 10 · IGUALDADE E IDENTIDADE ============ -->
+  <section class="step" data-title="1.1 · Funções iguais e identidade">
+    <div class="card">
+      <span class="sec-tag">1.1 · Igualdade de funções · Identidade</span>
+      <h2>Quando duas funções são “a mesma”?</h2>
+      <div class="formal">
+        <div class="ft">Definição</div>
+        <p><span class="math">f : A → B</span> e <span class="math">g : C → D</span> são <b>iguais</b> quando: mesmo domínio (<span class="math">A = C</span>), mesmo contradomínio (<span class="math">B = D</span>) e <span class="math">f(x) = g(x)</span> para todo <span class="math">x</span>.</p>
+      </div>
+      <div class="cuidado"><p>⚠️ A <b>fórmula sozinha não basta</b>: <span class="math">f(x) = x²</span> com domínio ℝ e <span class="math">g(x) = x²</span> com domínio ℝ₊ são funções <b>diferentes</b> — domínios diferentes! (E têm comportamentos diferentes: <span class="math">g</span> é injetiva, <span class="math">f</span> não.)</p></div>
+      <h3>A função identidade</h3>
+      <p>A correspondência <span class="math">Id<sub>A</sub> : A → A</span>, dada por <span class="math">Id<sub>A</sub>(a) = a</span>, é a <b>função identidade</b>: ela “não mexe em nada” — cada elemento vai para si mesmo. Ela parece boba, mas é a peça central da próxima seção (inversas!): desfazer uma função é voltar à identidade.</p>
+      <div class="vida">
+        <div class="ft">Na vida real · o botão “não fazer nada”</div>
+        <p>A identidade é como apertar “pular etapa” num formulário: você entra e sai com os mesmos dados. Nos sistemas, ela aparece como a operação neutra — o ponto de partida para medir se uma operação realmente desfez a outra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 11 · COMPOSIÇÃO ============ -->
+  <section class="step" data-title="1.1 · Composição de funções">
+    <div class="card">
+      <span class="sec-tag">1.1 · Composição</span>
+      <h2>Composição: encadear duas funções 🔗</h2>
+      <div class="simples"><div class="ft">Primeiro, a ideia simples</div><p>É fazer <b>uma coisa depois da outra</b>: primeiro calça a meia, depois o sapato. Compor funções é ligar a saída de uma na entrada da outra, como duas esteiras de fábrica em sequência.</p></div>
+      <div class="formal">
+        <div class="ft">Definição 1.1.1</div>
+        <p>Dadas <span class="math">f : A → B</span> e <span class="math">g : B → C</span>, a <b>composta</b> é <span class="math">g ∘ f : A → C</span>, definida por:</p>
+        <span class="formula">(g ∘ f)(a) = g(f(a))</span>
+        <p>Detalhe importante: basta <span class="math">D(g) = CD(f) = B</span> — <b>não</b> é preciso que <span class="math">D(g) = Im(f)</span>.</p>
+      </div>
+      <p>A leitura é <b>de dentro para fora</b>: aplica-se <b>primeiro f</b>, depois g — embora se escreva <span class="math">g ∘ f</span> “ao contrário” da ordem das setas <span class="math">A → B → C</span>:</p>
+      <span class="formula">a &nbsp;—f→&nbsp; f(a) &nbsp;—g→&nbsp; g(f(a))</span>
+      <div class="vida">
+        <div class="ft">Na vida real · linha de produção</div>
+        <p>Numa fábrica de camisetas: <b>f</b> = costurar (tecido → camiseta crua), <b>g</b> = estampar (camiseta crua → camiseta pronta). A composta <span class="math">g ∘ f</span> é “tecido → camiseta pronta”. Inverter a ordem não faz sentido: não dá para estampar o tecido antes de costurar!</p>
+      </div>
+      <div class="cuidado"><p>⚠️ <b>Composição NÃO é comutativa em geral:</b> <span class="math">g ∘ f ≠ f ∘ g</span>. Vestir meia e depois o sapato ≠ sapato e depois a meia. 👟</p></div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 12 · LAB COMPOSIÇÃO ============ -->
+  <section class="step" data-title="1.1 · Laboratório de composição">
+    <div class="card">
+      <span class="sec-tag">1.1 · Laboratório manipulável</span>
+      <h2>Viaje com o elemento: A → B → C</h2>
+      <p>Considere <span class="math">f(x) = x + 2</span> (de A em B) e <span class="math">g(y) = 3y</span> (de B em C). Escolha um valor de partida e aperte os botões <b>na ordem</b> para ver a bolinha viajar:</p>
+      <div class="stage">
+        <div class="stage-title">Escolha o ponto de partida a ∈ A</div>
+        <div class="btnrow" id="compStart">
+          <button class="btn sel" type="button" data-a="1">a = 1</button>
+          <button class="btn" type="button" data-a="4">a = 4</button>
+          <button class="btn" type="button" data-a="−2">a = −2</button>
+        </div>
+        <div class="comp-track">
+          <div class="setbox"><div class="sb-t">A · partida</div><div class="sb-v" id="compA">1</div></div>
+          <div class="comp-arrow">— f →<small>f(x)=x+2</small></div>
+          <div class="setbox"><div class="sb-t">B · f(a)</div><div class="sb-v" id="compB">?</div></div>
+          <div class="comp-arrow">— g →<small>g(y)=3y</small></div>
+          <div class="setbox"><div class="sb-t">C · g(f(a))</div><div class="sb-v" id="compC">?</div></div>
+        </div>
+        <div style="text-align:center;font-size:2rem" id="compToken" aria-hidden="true">🔵</div>
+        <div class="btnrow">
+          <button class="btn teal" type="button" id="compStep1">1º · Aplicar f</button>
+          <button class="btn teal" type="button" id="compStep2" disabled>2º · Aplicar g</button>
+          <button class="btn" type="button" id="compReset">↺ Recomeçar</button>
+        </div>
+        <div class="verdict" id="compVerdict"></div>
+      </div>
+      <p>Conferindo com a fórmula direta: <span class="math">(g ∘ f)(x) = g(x + 2) = 3(x + 2) = 3x + 6</span>. Para <span class="math">x = 1</span>: <span class="math">3·1 + 6 = 9</span> — o mesmo resultado da viagem passo a passo. ✅</p>
+      <div class="quiz" data-quiz>
+        <p class="q">Com f(x) = x + 2 e g(y) = 3y, quanto vale (f ∘ g)(1)? Cuidado com a ordem!</p>
+        <button class="opt" type="button">9 — é igual a (g ∘ f)(1), a ordem não importa.</button>
+        <button class="opt" type="button" data-ok="1">5 — primeiro g: g(1) = 3; depois f: f(3) = 3 + 2 = 5.</button>
+        <button class="opt" type="button">3 — composição sempre devolve o primeiro valor.</button>
+        <div class="feedback ok">✅ <b>Isso!</b> <span class="math">(f ∘ g)(1) = f(g(1)) = f(3) = 5 ≠ 9 = (g ∘ f)(1)</span>. A função de dentro (a mais perto do elemento) age primeiro — e a ordem muda o resultado.</div>
+        <div class="feedback bad">❌ <b>Lembre da regra:</b> lê-se de dentro para fora. Em <span class="math">(f ∘ g)(1)</span>, quem está “dentro” é <span class="math">g</span>: <span class="math">g(1) = 3</span>, depois <span class="math">f(3) = 5</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 13 · TRANSIÇÃO 1.2 ============ -->
+  <section class="step" data-title="1.2 · Inversas laterais: a pergunta">
+    <div class="card">
+      <span class="sec-tag">1.2 · Inversas laterais</span>
+      <h2>E se eu quiser <u>desfazer</u> uma função? ↩️</h2>
+      <p>Você aplicou <span class="math">f</span> e chegou em <span class="math">B</span>. Para voltar, precisa de uma função <span class="math">g : B → A</span> que “desfaça” o caminho. Mas atenção: há <b>duas maneiras</b> de desfazer — e elas não são equivalentes!</p>
+      <div class="formal">
+        <div class="ft">Definição 1.2.1</div>
+        <p>Seja <span class="math">f : A → B</span>.</p>
+        <p>• <span class="math">g : B → A</span> é <b>inversa à esquerda</b> de <span class="math">f</span> se <span class="math">g ∘ f = Id<sub>A</sub></span> &nbsp;(desfaz <i>depois</i> de f: foi e voltou ao ponto de partida em A).</p>
+        <p>• <span class="math">h : B → A</span> é <b>inversa à direita</b> de <span class="math">f</span> se <span class="math">f ∘ h = Id<sub>B</sub></span> &nbsp;(h “prepara” um elemento que f leva exatamente ao destino em B).</p>
+      </div>
+      <div class="vida">
+        <div class="ft">Na vida real · Ctrl+Z e a chave reserva</div>
+        <p><b>Inversa à esquerda</b> é o Ctrl+Z: você fez (f) e desfez (g), voltando ao documento original. <b>Inversa à direita</b> é pensar ao contrário: “que entrada eu devo usar para a máquina produzir exatamente esta saída?” — como escolher a chave que, na fechadura f, abre a porta desejada.</p>
+      </div>
+      <p class="hand-note">Pergunta de ouro da seção: quando essas inversas existem? A resposta usa injetiva/sobrejetiva! →</p>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 14 · INV ESQUERDA ============ -->
+  <section class="step" data-title="1.2 · Inversa à esquerda ⇔ injetiva">
+    <div class="card">
+      <span class="sec-tag">1.2 · Proposição 1.2.2</span>
+      <h2>Inversa à esquerda existe ⟺ f é injetiva</h2>
+      <div class="formal">
+        <div class="ft">Proposição 1.2.2</div>
+        <p>Uma função <span class="math">f : A → B</span> admite inversa à esquerda <b>se, e somente se</b>, <span class="math">f</span> é <b>injetiva</b>.</p>
+      </div>
+      <p><b>Por que a injetividade é necessária?</b> Se duas entradas diferentes fossem para a mesma saída (<span class="math">f(a₁) = f(a₂)</span>), na hora de voltar, <span class="math">g</span> não saberia para qual das duas retornar. Informação perdida não se recupera!</p>
+      <p><b>Por que ela basta? (a construção)</b> Sendo <span class="math">f</span> injetiva, cada <span class="math">b ∈ Im(f)</span> veio de um <b>único</b> <span class="math">a</span>: defina <span class="math">g(b) =</span> esse <span class="math">a</span>. Para <span class="math">b ∉ Im(f)</span>, mande <span class="math">g(b) = a₀</span>, um elemento fixo qualquer de <span class="math">A</span>. Então <span class="math">(g ∘ f)(a) = g(f(a)) = a</span> para todo <span class="math">a</span>, ou seja, <span class="math">g ∘ f = Id<sub>A</sub></span>. ∎</p>
+      <div class="stage">
+        <div class="stage-title">Animação: o caminho de volta</div>
+        <svg id="undoSvg" viewBox="0 0 340 190" width="100%" role="img" aria-label="Setas de ida e volta entre A e B"></svg>
+        <div class="btnrow">
+          <button class="btn teal" type="button" id="undoGo">▶ Aplicar f, depois g (ida e volta)</button>
+          <button class="btn" type="button" id="undoBreak">Quebrar: juntar duas setas numa só saída</button>
+        </div>
+        <div class="verdict" id="undoVerdict"></div>
+      </div>
+      <div class="cuidado"><p>📝 <b>Não unicidade:</b> a escolha de <span class="math">a₀</span> é arbitrária! Se <span class="math">Im(f) ≠ B</span>, cada escolha de destino para os pontos fora da imagem gera uma inversa à esquerda <b>diferente</b>. Por exemplo, a função <span class="math">φ(t) = (t, t²)</span> tem infinitas inversas à esquerda <span class="math">ψₙ</span>, uma para cada <span class="math">n ∈ ℤ</span>.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 15 · INV DIREITA ============ -->
+  <section class="step" data-title="1.2 · Inversa à direita ⇔ sobrejetiva">
+    <div class="card">
+      <span class="sec-tag">1.2 · Proposição 1.2.3</span>
+      <h2>Inversa à direita existe ⟺ f é sobrejetiva</h2>
+      <div class="formal">
+        <div class="ft">Proposição 1.2.3</div>
+        <p>Uma função <span class="math">f : A → B</span> admite inversa à direita <b>se, e somente se</b>, <span class="math">f</span> é <b>sobrejetiva</b>.</p>
+      </div>
+      <p><b>A construção:</b> queremos <span class="math">h : B → A</span> com <span class="math">f ∘ h = Id<sub>B</sub></span>. Para cada <span class="math">b ∈ B</span>, olhe a pré-imagem <span class="math">f⁻¹(b) = { a ∈ A | f(a) = b }</span>. Como <span class="math">f</span> é sobrejetiva, esse conjunto <b>nunca é vazio</b>: escolha um elemento dele para ser <span class="math">h(b)</span>. Aí <span class="math">(f ∘ h)(b) = f(h(b)) = b</span>. ∎</p>
+      <p><b>E se f não for sobrejetiva?</b> Algum <span class="math">b</span> não é imagem de ninguém: não há <span class="math">h(b)</span> capaz de satisfazer <span class="math">f(h(b)) = b</span>. Sem chance de inversa à direita.</p>
+      <table class="mini">
+        <tr><th>Resumo da §1.2</th><th>Existe quando…</th><th>Composta que vira identidade</th></tr>
+        <tr><td><b>Inversa à esquerda</b> g</td><td>f é <b>injetiva</b></td><td>g ∘ f = Id<sub>A</sub></td></tr>
+        <tr><td><b>Inversa à direita</b> h</td><td>f é <b>sobrejetiva</b></td><td>f ∘ h = Id<sub>B</sub></td></tr>
+      </table>
+      <div class="vida">
+        <div class="ft">Na vida real · encomenda e retirada</div>
+        <p>Pense numa loja: <span class="math">f</span> = “código do pedido ↦ produto entregue”. Ter inversa à direita significa: para <b>todo</b> produto do catálogo (sobrejetividade!), existe um código que o entrega. Se um produto do catálogo nunca pode ser entregue, não há código que resolva.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 16 · LAB RAIZ ============ -->
+  <section class="step" data-title="1.2 · Laboratório: as duas raízes">
+    <div class="card">
+      <span class="sec-tag">1.2 · Exemplo</span>
+      <h2>Laboratório: <span class="math">f(x) = x²</span> tem <u>duas</u> inversas à direita!</h2>
+      <p>Considere <span class="math">f : ℝ → ℝ₊</span>, <span class="math">f(x) = x²</span> (com <span class="math">ℝ₊ = {x ≥ 0}</span>). Ela é <b>sobrejetiva</b>, mas <b>não injetiva</b> (<span class="math">f(−1) = f(1)</span>). Pelas proposições: tem inversa à direita, mas não à esquerda. Mova o controle e teste as candidatas <span class="math">h₁(y) = √y</span> e <span class="math">h₂(y) = −√y</span>:</p>
+      <div class="stage">
+        <div class="stage-title">Escolha y ∈ ℝ₊</div>
+        <label for="sqrtRange" style="font-weight:700">y = <span id="sqrtVal">9</span></label>
+        <input type="range" id="sqrtRange" min="0" max="16" step="1" value="9">
+        <div class="twocol">
+          <div class="classbox" style="background:var(--green-bg)">
+            <b>h₁(y) = √y = <span id="h1v">3</span></b><br>
+            f(h₁(y)) = (<span class="h1v2">3</span>)² = <b class="f1v">9</b> <span class="chk1">✅ = y</span>
+          </div>
+          <div class="classbox" style="background:var(--teal-bg)">
+            <b>h₂(y) = −√y = <span id="h2v">−3</span></b><br>
+            f(h₂(y)) = (<span class="h2v2">−3</span>)² = <b class="f2v">9</b> <span class="chk2">✅ = y</span>
+          </div>
+        </div>
+        <div class="verdict info show">As duas funcionam: <span class="math">f ∘ h₁ = f ∘ h₂ = Id<sub>ℝ₊</sub></span>. E dá para misturar: para cada y, escolher +√y ou −√y — há <b>infinitas</b> inversas à direita!</div>
+      </div>
+      <p>Repare na simetria da teoria: como <span class="math">f</span> <b>não</b> é injetiva aqui, ela <b>não</b> tem inversa à esquerda — de <span class="math">y = 9</span>, um “desfazer” não saberia se volta para 3 ou para −3.</p>
+      <div class="quiz" data-quiz>
+        <p class="q">Uma função f : A → B é injetiva, mas NÃO sobrejetiva. O que podemos afirmar?</p>
+        <button class="opt" type="button">Ela tem inversa bilateral f⁻¹.</button>
+        <button class="opt" type="button" data-ok="1">Ela tem inversa à esquerda, mas não tem inversa à direita.</button>
+        <button class="opt" type="button">Ela não tem inversa de nenhum tipo.</button>
+        <div class="feedback ok">✅ <b>Exato!</b> Injetiva ⇒ inversa à esquerda (Prop. 1.2.2). Não sobrejetiva ⇒ sem inversa à direita (Prop. 1.2.3). É o caso de <span class="math">φ(t) = (t, t²)</span>.</div>
+        <div class="feedback bad">❌ <b>Use a tabelinha:</b> esquerda ⟺ injetiva; direita ⟺ sobrejetiva. Injetiva sem ser sobrejetiva = só a da esquerda.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 17 · BILATERAL ============ -->
+  <section class="step" data-title="1.2 · Inversa bilateral ⇔ bijetiva">
+    <div class="card">
+      <span class="sec-tag">1.2 · Definição 1.2.4 · Proposição 1.2.5</span>
+      <h2>Quando os dois lados se encontram: a inversa</h2>
+      <div class="formal">
+        <div class="ft">Definição 1.2.4 + Proposição 1.2.5</div>
+        <p><span class="math">g : B → A</span> é <b>inversa bilateral</b> (ou simplesmente <b>inversa</b>) de <span class="math">f</span> quando <span class="math">f ∘ g = Id<sub>B</sub></span> <b>e</b> <span class="math">g ∘ f = Id<sub>A</sub></span>.</p>
+        <p><span class="math">f</span> admite inversa bilateral <b>se, e somente se, é bijetiva</b> — e, nesse caso, a inversa é <b>única</b>, denotada <span class="math">f⁻¹ : B → A</span>.</p>
+      </div>
+      <p><b>O truque elegante da demonstração:</b> se <span class="math">g</span> é inversa à esquerda e <span class="math">h</span> é inversa à direita da mesma <span class="math">f</span>, então elas são forçadas a coincidir:</p>
+      <span class="formula">g = g ∘ Id<sub>B</sub> = g ∘ (f ∘ h) = (g ∘ f) ∘ h = Id<sub>A</sub> ∘ h = h &nbsp;∎</span>
+      <div class="vida">
+        <div class="ft">Na vida real · ida e volta no mesmo caminho</div>
+        <p>Converter <b>real ⇄ dólar</b> com uma taxa fixa é bijeção com inversa única: multiplica na ida, divide na volta — não há “outra volta” possível. Já o elevador ao quadrado (x²) não tem volta única, como você viu no laboratório.</p>
+      </div>
+      <p class="hand-note">Moral da §1.2: bijetiva = desfaz dos dois lados, de um jeito só. Guarde isso: homomorfismos bijetivos (isomorfismos!) vêm aí nos próximos capítulos.</p>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 18 · TRANSIÇÃO 1.3 ============ -->
+  <section class="step" data-title="1.3 · Relações de equivalência: a ideia">
+    <div class="card">
+      <span class="sec-tag">1.3 · Relações de equivalência</span>
+      <h2>Agrupar pelo que importa: “ser equivalente a” 🎯</h2>
+      <div class="simples"><div class="ft">Primeiro, a ideia simples</div><p>Você não precisa que duas meias sejam <i>a mesma meia</i> — só precisa que sejam <b>da mesma cor</b> para formar o par. Equivalência é isso: agrupar pelo critério que importa agora, e tratar o grupo como uma coisa só.</p></div>
+      <p>Muitas vezes não queremos saber se duas coisas são <i>iguais</i>, mas se são <i>equivalentes para o nosso propósito</i>: mesma turma, mesmo tamanho, mesmo resto na divisão. Relações de equivalência são, em certo sentido, <b>“imitações” da igualdade</b>.</p>
+      <div class="formal">
+        <div class="ft">Definição</div>
+        <p>Uma relação <span class="math">R ⊂ A × A</span> é de <b>equivalência</b> quando satisfaz, para todos <span class="math">a, b, c ∈ A</span> (escrevemos <span class="math">aRb</span> para <span class="math">(a,b) ∈ R</span>):</p>
+        <p>1. <b>Reflexiva:</b> <span class="math">aRa</span> — tudo é equivalente a si mesmo.<br>
+        2. <b>Simétrica:</b> <span class="math">aRb ⇒ bRa</span> — a relação “vai e volta”.<br>
+        3. <b>Transitiva:</b> <span class="math">aRb</span> e <span class="math">bRc ⇒ aRc</span> — a relação “atravessa” o intermediário.</p>
+      </div>
+      <div class="vida">
+        <div class="ft">Na vida real · “estuda na mesma turma que”</div>
+        <p>No conjunto dos alunos de uma escola, a relação “está na <b>mesma turma</b> que” é de equivalência: você está na sua própria turma (reflexiva); se Ana está na turma de Bia, Bia está na de Ana (simétrica); se Ana está com Bia e Bia com Caio, Ana está com Caio (transitiva). Já “é mais alto que” falha na simetria — por isso <b>não</b> é equivalência.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 19 · TESTE 3 PROPRIEDADES ============ -->
+  <section class="step" data-title="1.3 · Testando as três propriedades">
+    <div class="card">
+      <span class="sec-tag">1.3 · Laboratório de relações</span>
+      <h2>É ou não é equivalência? Teste as 3 propriedades</h2>
+      <p>Escolha uma relação no conjunto das pessoas de uma família e veja o veredito propriedade a propriedade:</p>
+      <div class="stage">
+        <div class="stage-title">Relação sobre o conjunto de pessoas</div>
+        <div class="btnrow" id="relBtns">
+          <button class="btn sel" type="button" data-rel="turma">“está na mesma turma que”</button>
+          <button class="btn" type="button" data-rel="irmao">“é irmão(ã) de”</button>
+          <button class="btn" type="button" data-rel="alto">“é mais alto que”</button>
+          <button class="btn" type="button" data-rel="amigo">“é amigo de” (amizade mútua)</button>
+        </div>
+        <div id="relTable"></div>
+        <div class="verdict" id="relVerdict"></div>
+      </div>
+      <div class="cuidado"><p>⚠️ A pegadinha clássica é a <b>transitividade</b>: “é amigo de” pode falhar (Ana é amiga de Bia, Bia é amiga de Caio, mas Ana pode não ser amiga de Caio) — e “é irmão de” falha na <b>reflexividade</b> (ninguém é irmão de si mesmo!). Basta <b>uma</b> propriedade falhar para não ser equivalência.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 20 · CONGRUÊNCIA ============ -->
+  <section class="step" data-title="1.3 · Congruência módulo m">
+    <div class="card">
+      <span class="sec-tag">1.3 · Exemplo 2</span>
+      <h2>O exemplo estrela: congruência módulo m 🔢</h2>
+      <div class="formal">
+        <div class="ft">Definição</div>
+        <p>Fixado <span class="math">m &gt; 1</span> inteiro, dizemos que <span class="math">a ≡ b (mod m)</span> — “a é congruente a b módulo m” — quando <span class="math">m | a − b</span> (m divide a − b). Equivalentemente: <b>a e b têm o mesmo resto</b> na divisão por m.</p>
+        <p>Vamos provar que é uma equivalência: reflexiva pois <span class="math">m | 0 = a − a</span>; simétrica pois <span class="math">a − b = mk ⇒ b − a = m(−k)</span>; transitiva pois <span class="math">a − c = (a − b) + (b − c) = m(k + k′)</span>. ∎</p>
+      </div>
+      <div class="vida">
+        <div class="ft">Na vida real · o relógio é módulo 12!</div>
+        <p>Se agora são 10h, daqui a 5 horas serão 3h — porque 15 ≡ 3 (mod 12). O relógio “esquece” as voltas completas e só guarda o resto. Dias da semana são módulo 7: daqui a 10 dias cai no mesmo dia de daqui a 3 dias, pois 10 ≡ 3 (mod 7).</p>
+      </div>
+      <div class="quiz" data-quiz>
+        <p class="q">Quais números são congruentes a 2 módulo 5?</p>
+        <button class="opt" type="button">Apenas o próprio 2.</button>
+        <button class="opt" type="button" data-ok="1">Todos os que deixam resto 2 ao dividir por 5: …, −3, 2, 7, 12, 17, …</button>
+        <button class="opt" type="button">Todos os múltiplos de 5 somados a 5.</button>
+        <div class="feedback ok">✅ <b>Isso!</b> <span class="math">a ≡ 2 (mod 5) ⟺ 5 | a − 2 ⟺ a = 5k + 2</span>. Há infinitos números nessa “família” — ela será a <b>classe de equivalência</b> do 2, tema da próxima tela.</div>
+        <div class="feedback bad">❌ <b>Lembre do relógio:</b> congruência junta todos os números com o <b>mesmo resto</b>. Para resto 2 módulo 5: 2, 7, 12, 17, … e também os negativos −3, −8, …</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 21 · LAB MÓDULO ============ -->
+  <section class="step" data-title="1.3 · Laboratório: agrupando por resto">
+    <div class="card">
+      <span class="sec-tag">1.3 · Laboratório manipulável</span>
+      <h2>Agrupe os números pelo resto 🎨</h2>
+      <p>Toque nos botões de módulo e veja os números de 0 a 11 se organizarem em <b>caixas coloridas</b> — cada caixa é uma <b>classe de equivalência</b>:</p>
+      <div class="stage">
+        <div class="stage-title">Relação: “ter o mesmo resto na divisão por m”</div>
+        <div class="btnrow" id="modBtns">
+          <button class="btn" type="button" data-m="2">m = 2</button>
+          <button class="btn sel" type="button" data-m="3">m = 3</button>
+          <button class="btn" type="button" data-m="4">m = 4</button>
+          <button class="btn" type="button" data-m="6">m = 6</button>
+        </div>
+        <div id="modClasses"></div>
+        <div class="verdict info" id="modVerdict"></div>
+      </div>
+      <p>Cada número cai em <b>exatamente uma</b> caixa, e as caixas <b>cobrem tudo</b> sem se sobrepor. Isso não é coincidência — é o teorema da próxima tela!</p>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 22 · CLASSES E PARTIÇÃO ============ -->
+  <section class="step" data-title="1.3 · Classes de equivalência e partição">
+    <div class="card">
+      <span class="sec-tag">1.3 · Classes · Partição · Quociente</span>
+      <h2>Classes de equivalência: as “caixas” da relação</h2>
+      <div class="formal">
+        <div class="ft">Definições</div>
+        <p>A <b>classe de equivalência</b> de <span class="math">a</span> é o conjunto de todos os elementos equivalentes a ele: <span class="math">ā = { x ∈ A | x ∼ a }</span>.</p>
+        <p>O conjunto de todas as classes chama-se <b>conjunto quociente</b>: <span class="math">A/∼ = { ā | a ∈ A }</span>.</p>
+        <p>Uma <b>partição</b> de A é uma família de subconjuntos que cobre A e são dois a dois disjuntos: <span class="math">A = ⋃ Aᵢ</span> e <span class="math">Aᵢ ∩ Aⱼ = ∅</span> se <span class="math">i ≠ j</span>.</p>
+      </div>
+      <div class="formal">
+        <div class="ft">Teorema 1.3.1</div>
+        <p>Cada <b>partição</b> de A determina uma relação de equivalência em A e, reciprocamente, cada <b>relação de equivalência</b> determina uma partição de A — a partição formada pelas suas classes.</p>
+      </div>
+      <p><b>Teorema 1.3.2:</b> para <span class="math">a₁, a₂ ∈ A</span>, são equivalentes: (1) <span class="math">ā₁ = ā₂</span>; (2) <span class="math">a₁ ∼ a₂</span>; (3) <span class="math">ā₁ ∩ ā₂ ≠ ∅</span>. Em palavras: <b>duas classes ou são iguais ou não se tocam</b> — nunca “meio sobrepostas”. Se têm um elemento em comum, são a mesma classe!</p>
+      <div class="vida">
+        <div class="ft">Na vida real · organizar a gaveta</div>
+        <p>Separar meias por cor é criar uma partição: cada meia vai para exatamente um monte, e juntos os montes são a gaveta toda. A relação “tem a mesma cor que” é a equivalência correspondente — e cada monte é uma classe.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 23 · Z_m ============ -->
+  <section class="step" data-title="1.3 · O conjunto quociente ℤₘ">
+    <div class="card">
+      <span class="sec-tag">1.3 · Exemplo</span>
+      <h2>O quociente da congruência: ℤ<sub>m</sub></h2>
+      <p>Para a congruência módulo <span class="math">m</span>, a classe de <span class="math">a</span> é <span class="math">ā = { k ∈ ℤ | k ≡ a (mod m) }</span>. Dividindo <span class="math">a</span> por <span class="math">m</span>, obtemos <span class="math">a = qm + r</span> com resto <span class="math">0 ≤ r ≤ m − 1</span> — e <span class="math">a ≡ r (mod m)</span>, ou seja, <span class="math">ā = r̄</span>.</p>
+      <p><b>Conclusão:</b> basta um representante de cada resto possível! O conjunto quociente é:</p>
+      <span class="formula">ℤ<sub>m</sub> = { 0̄, 1̄, … , m−1 } — exatamente m classes</span>
+      <div class="stage">
+        <div class="stage-title">Confira no laboratório: m = 3</div>
+        <p style="margin:4px 0">As classes são <b>0̄</b> = {…, 0, 3, 6, 9, …}, <b>1̄</b> = {…, 1, 4, 7, 10, …} e <b>2̄</b> = {…, 2, 5, 8, 11, …}. Juntas, elas formam ℤ₃ — um conjunto com só <b>3 elementos</b>, feito de conjuntos infinitos! Guarde este objeto: ele volta como anel nos próximos capítulos. 🔜</p>
+      </div>
+      <div class="quiz" data-quiz>
+        <p class="q">No conjunto quociente ℤ₄, quantas classes existem e quem representa a classe de 14?</p>
+        <button class="opt" type="button">Infinitas classes; a de 14 não tem representante pequeno.</button>
+        <button class="opt" type="button" data-ok="1">4 classes: 0̄, 1̄, 2̄, 3̄. Como 14 = 3·4 + 2, temos 14 ≡ 2 (mod 4), logo a classe de 14 é 2̄.</button>
+        <button class="opt" type="button">14 classes, uma para cada número de 0 a 13.</button>
+        <div class="feedback ok">✅ <b>Perfeito!</b> O representante canônico é o <b>resto</b> da divisão por 4. 14 deixa resto 2, então 14 mora na classe 2̄ — junto com 2, 6, 10, 18, …</div>
+        <div class="feedback bad">❌ <b>Volte ao laboratório:</b> módulo 4 forma exatamente <b>4 caixas</b> (restos 0, 1, 2, 3). O número 14 tem resto 2 na divisão por 4, logo pertence à classe 2̄.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 24 · EXERCÍCIOS INTRO ============ -->
+  <section class="step" data-title="1.4 · Exercícios guiados: aquecimento">
+    <div class="card">
+      <span class="sec-tag">1.4 · Exercícios</span>
+      <h2>Treino guiado, passo a passo 🏋️</h2>
+      <p>Agora é com você — mas com rede de segurança: cada exercício abre <b>passo a passo</b>, como num caderno de demonstrações. Tente resolver de cabeça antes de abrir o próximo passo!</p>
+      <h3>Exercício 1 — compor f com ela mesma, n vezes</h3>
+      <p>Para <span class="math">f(x) = x + 1</span>, determine <span class="math">f ∘ f ∘ ⋯ ∘ f</span> (n fatores).</p>
+      <div class="reveal-step"><b>Passo 1:</b> calcule os primeiros casos. <span class="math">(f ∘ f)(x) = f(x + 1) = x + 2</span>. E <span class="math">(f ∘ f ∘ f)(x) = x + 3</span>. Um padrão aparece…</div>
+      <div class="reveal-step"><b>Passo 2:</b> cada aplicação de f soma 1. Com n aplicações, somamos 1, n vezes.</div>
+      <div class="reveal-step"><b>Resposta:</b> <span class="math">fⁿ(x) = x + n</span>. (Nos outros itens: para <span class="math">f(x) = 2x</span>, resulta <span class="math">2ⁿx</span>; para <span class="math">f(x) = −x</span>, resulta <span class="math">x</span> se n é par e <span class="math">−x</span> se n é ímpar.)</div>
+      <div class="btnrow"><button class="btn teal" type="button" data-reveal>Revelar próximo passo ▸</button></div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 25 · EXERCÍCIOS 2 ============ -->
+  <section class="step" data-title="1.4 · Exercícios: par, ímpar e involução">
+    <div class="card">
+      <span class="sec-tag">1.4 · Exercícios guiados</span>
+      <h2>Funções pares, ímpares e a involução</h2>
+      <h3>Exercício 2 — par ou ímpar?</h3>
+      <p>Lembre: <span class="math">P</span> é <b>par</b> se <span class="math">P(−x) = P(x)</span>; <span class="math">I</span> é <b>ímpar</b> se <span class="math">I(−x) = −I(x)</span>. Classifique <span class="math">s(x) = sen x</span>, <span class="math">c(x) = cos x</span>, <span class="math">m(x) = |x|</span> e <span class="math">t(x) = tg x</span>.</p>
+      <div class="reveal-step"><b>sen x:</b> sen(−x) = −sen x ⇒ <b>ímpar</b>. &nbsp; <b>cos x:</b> cos(−x) = cos x ⇒ <b>par</b>.</div>
+      <div class="reveal-step"><b>|x|:</b> |−x| = |x| ⇒ <b>par</b>. &nbsp; <b>tg x:</b> tg(−x) = −tg x ⇒ <b>ímpar</b>.</div>
+      <div class="reveal-step"><b>E o item (h):</b> escrever <span class="math">f(x) = x² − 3x + 2</span> como soma de uma par com uma ímpar: parte par = <span class="math">(f(x) + f(−x))/2 = x² + 2</span>; parte ímpar = <span class="math">(f(x) − f(−x))/2 = −3x</span>. Confira: <span class="math">(x² + 2) + (−3x) = f(x)</span> ✓. (É o item (g): <b>toda</b> função é soma de uma par com uma ímpar!)</div>
+      <div class="btnrow"><button class="btn teal" type="button" data-reveal>Revelar próximo passo ▸</button></div>
+      <h3>Exercício 3 — o conjugado é uma involução</h3>
+      <p>Seja <span class="math">f : ℂ → ℂ</span>, <span class="math">f(z) = z̄</span> (conjugado). Uma função é <b>involução</b> quando <span class="math">f ∘ f = Id</span>. Verifique!</p>
+      <div class="reveal-step"><b>Passo único:</b> se <span class="math">z = a + bi</span>, então <span class="math">f(z) = a − bi</span> e <span class="math">f(f(z)) = conj(a − bi) = a + bi = z</span>. Logo <span class="math">f ∘ f = Id<sub>ℂ</sub></span>: o conjugado é uma involução — aplicar duas vezes volta ao ponto de partida, como um espelho aplicado duas vezes. 🪞</div>
+      <div class="btnrow"><button class="btn teal" type="button" data-reveal>Revelar próximo passo ▸</button></div>
+    </div>
+  </section>
+
+  <!-- ============ PASSO 26 · SIMULADO FINAL ============ -->
+  <section class="step" data-title="Revisão final do capítulo">
+    <div class="card">
+      <span class="sec-tag">Fechamento</span>
+      <h2>Simulado relâmpago + checklist do Capítulo 1 ⚡</h2>
+      <div class="quiz" data-quiz>
+        <p class="q">1) f : A → B tem inversa à esquerda e também à direita. Então f é…</p>
+        <button class="opt" type="button">Apenas injetiva.</button>
+        <button class="opt" type="button">Apenas sobrejetiva.</button>
+        <button class="opt" type="button" data-ok="1">Bijetiva — e as duas inversas coincidem na única inversa f⁻¹.</button>
+        <div class="feedback ok">✅ <b>Isso!</b> É a Proposição 1.2.5: esquerda + direita ⇒ bijetiva, com inversa bilateral única.</div>
+        <div class="feedback bad">❌ <b>Junte as proposições:</b> inversa à esquerda ⟺ injetiva; à direita ⟺ sobrejetiva. As duas juntas = bijetiva (Prop. 1.2.5).</div>
+      </div>
+      <div class="quiz" data-quiz>
+        <p class="q">2) Duas classes de equivalência ā e b̄ têm um elemento em comum. O que concluir?</p>
+        <button class="opt" type="button">Nada — classes podem se sobrepor parcialmente.</button>
+        <button class="opt" type="button" data-ok="1">Que ā = b̄: classes ou são iguais ou são disjuntas (Teorema 1.3.2).</button>
+        <button class="opt" type="button">Que a relação não é de equivalência.</button>
+        <div class="feedback ok">✅ <b>Perfeito!</b> É exatamente o item (3) ⇒ (1) do Teorema 1.3.2 — a base de toda partição por classes.</div>
+        <div class="feedback bad">❌ <b>Teorema 1.3.2:</b> <span class="math">ā ∩ b̄ ≠ ∅ ⟺ ā = b̄ ⟺ a ∼ b</span>. Sobreposição parcial é impossível.</div>
+      </div>
+      <div class="quiz" data-quiz>
+        <p class="q">3) A relação “x divide y” em ℤ é de equivalência?</p>
+        <button class="opt" type="button">Sim, satisfaz as três propriedades.</button>
+        <button class="opt" type="button" data-ok="1">Não: falha a simetria — 2 divide 4, mas 4 não divide 2.</button>
+        <button class="opt" type="button">Não: falha a reflexividade.</button>
+        <div class="feedback ok">✅ <b>Correto!</b> Ela é reflexiva e transitiva, mas não simétrica. (Relações assim, sem simetria, viram “ordens parciais” — outro capítulo da matemática!)</div>
+        <div class="feedback bad">❌ <b>Teste a simetria:</b> 2 | 4 é verdade, mas 4 | 2 é falso. Uma propriedade falhou ⇒ não é equivalência.</div>
+      </div>
+      <div class="scorebox" id="finalScore"><b>🏆 Seu placar</b><p style="margin:6px 0">Você tem <span id="finalXP">0 XP</span> · <span id="finalStars">0 de 11 desafios ⭐</span><br><span id="finalMsg">Responda aos desafios das fases para subir de nível. Se faltar estrela, volte pelo Índice e tente de novo — tentar de novo faz parte do jogo!</span></p></div>
+      <h3>✅ Checklist do Capítulo 1</h3>
+      <ul class="checklist">
+        <li><b>Função:</b> cada elemento do domínio com exatamente uma imagem; sei distinguir D(f), CD(f) e Im(f).</li>
+        <li><b>Injetiva / sobrejetiva / bijetiva:</b> testo com as cadeiras — imagens repetidas? sobra elemento em B?</li>
+        <li><b>Composição:</b> (g ∘ f)(a) = g(f(a)) — de dentro para fora, e a ordem importa.</li>
+        <li><b>Inversas laterais:</b> esquerda ⟺ injetiva (g ∘ f = Id<sub>A</sub>); direita ⟺ sobrejetiva (f ∘ h = Id<sub>B</sub>); bilateral ⟺ bijetiva, e é única: f⁻¹.</li>
+        <li><b>Equivalência:</b> reflexiva + simétrica + transitiva; classes formam partição; ā = b̄ ⟺ a ∼ b.</li>
+        <li><b>Congruência:</b> a ≡ b (mod m) ⟺ m | a − b; o quociente ℤ<sub>m</sub> tem exatamente m classes, representadas pelos restos.</li>
+      </ul>
+      <p class="hand-note">Capítulo 1 dominado! 🎉 No próximo capítulo, essas ferramentas viram Grupos. Até lá, refaça os laboratórios trocando os cenários — é assim que o conceito fixa.</p>
+    </div>
+  </section>
+
+  <!-- Navegação -->
+  <div class="nav">
+    <button class="btn-back" id="btnBack" type="button">◀ Voltar</button>
+    <button class="btn-next" id="btnNext" type="button">Continuar ▶</button>
+  </div>
+  <p class="kbd-note" style="text-align:center;margin-top:12px">Aula animada interativa · Capítulo 1 — Noções Preliminares · Estruturas Algébricas</p>
+</div>
+
+<!-- Índice -->
+<div class="overlay" id="indexOverlay" role="dialog" aria-label="Índice da aula">
+  <div class="sheet">
+    <h3>Índice da aula</h3>
+    <div id="indexList"></div>
+    <div class="btnrow"><button class="btn" type="button" id="btnCloseIndex">Fechar</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var cur = 0;
+  var fill = document.getElementById('progFill');
+  var label = document.getElementById('stepLabel');
+  var btnBack = document.getElementById('btnBack');
+  var btnNext = document.getElementById('btnNext');
+
+  function show(i){
+    cur = Math.max(0, Math.min(steps.length-1, i));
+    steps.forEach(function(s,k){ s.classList.toggle('active', k===cur); });
+    fill.style.width = ((cur+1)/steps.length*100) + '%';
+    label.textContent = 'Passo ' + (cur+1) + ' de ' + steps.length + ' · ' + (steps[cur].getAttribute('data-title')||'');
+    btnBack.disabled = (cur===0);
+    btnNext.textContent = (cur===steps.length-1) ? '↺ Voltar ao início' : 'Continuar ▶';
+    window.scrollTo({top:0, behavior:'smooth'});
+    markIndex();
+    if(typeof updateHUD === 'function') updateHUD();
+  }
+  btnBack.addEventListener('click', function(){ show(cur-1); });
+  btnNext.addEventListener('click', function(){ if(cur===steps.length-1){ show(0); } else { show(cur+1); } });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ show(parseInt(b.getAttribute('data-goto'),10)); });
+  });
+
+  /* Índice */
+  var overlay = document.getElementById('indexOverlay');
+  var list = document.getElementById('indexList');
+  var groups = {0:'Abertura',1:'1.1 · Funções',12:'1.2 · Inversas laterais',17:'1.3 · Relações de equivalência',23:'1.4 · Exercícios e revisão'};
+  steps.forEach(function(s,i){
+    if(groups[i]){ var g=document.createElement('div'); g.className='idx-group'; g.textContent=groups[i]; list.appendChild(g); }
+    var b=document.createElement('button'); b.type='button'; b.className='idx-item'; b.setAttribute('data-idx', i);
+    b.innerHTML = '<span class="n">'+(i+1)+'.</span> ' + (s.getAttribute('data-title')||'');
+    b.addEventListener('click', function(){ overlay.classList.remove('open'); show(i); });
+    list.appendChild(b);
+  });
+  function markIndex(){
+    list.querySelectorAll('.idx-item').forEach(function(b){ b.classList.toggle('cur', parseInt(b.getAttribute('data-idx'),10)===cur); });
+  }
+  document.getElementById('btnIndex').addEventListener('click', function(){ overlay.classList.add('open'); });
+  document.getElementById('btnCloseIndex').addEventListener('click', function(){ overlay.classList.remove('open'); });
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) overlay.classList.remove('open'); });
+
+  /* ===== SISTEMA DO JOGO: XP, estrelas e selos ===== */
+  var game = { xp:0, stars:0, totalQuizzes: document.querySelectorAll('[data-quiz]').length, done:{}, labs:{}, seals:{} };
+  var toastEl = document.getElementById('gameToast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+  function updateHUD(){
+    var hudXP=document.getElementById('hudXP'), hudLevel=document.getElementById('hudLevel'), hudStars=document.getElementById('hudStars'), hudPct=document.getElementById('hudPct'), xpFill=document.getElementById('xpFill');
+    if(hudXP) hudXP.textContent = game.xp + ' XP';
+    if(hudLevel) hudLevel.textContent = 'Nível ' + (Math.floor(game.xp/100)+1);
+    if(hudStars) hudStars.textContent = '⭐ ' + game.stars + '/' + game.totalQuizzes;
+    var pct = Math.round((cur+1)/steps.length*100);
+    if(hudPct) hudPct.textContent = pct + '%';
+    if(xpFill) xpFill.style.width = Math.min(100, (game.xp % 100)) + '%';
+    var fx=document.getElementById('finalXP'), fs=document.getElementById('finalStars'), fm=document.getElementById('finalMsg');
+    if(fx) fx.textContent = game.xp + ' XP';
+    if(fs) fs.textContent = game.stars + ' de ' + game.totalQuizzes + ' desafios ⭐';
+    if(fm){
+      if(game.stars>=game.totalQuizzes) fm.textContent='Incrível! Você coletou todas as estrelas dos desafios. Capítulo 1 dominado de verdade! 🎉';
+      else if(game.stars>=7) fm.textContent='Quase lá! Volte pelo Índice às fases com desafio e tente de novo para buscar as estrelas que faltam.';
+      else fm.textContent='Responda aos desafios das fases para subir de nível. Se faltar estrela, volte pelo Índice e tente de novo — tentar de novo faz parte do jogo!';
+    }
+    document.querySelectorAll('.seal').forEach(function(s){
+      var idx=parseInt(s.getAttribute('data-seal'),10);
+      if(cur>=idx && !game.seals[idx]){ game.seals[idx]=true; s.classList.add('on'); if(idx>0 || cur>0) showToast('Selo conquistado: ' + s.textContent + ' 🏅'); }
+      else if(cur>=idx){ s.classList.add('on'); }
+    });
+  }
+  function addXP(amount, key, msg){
+    if(key){ if(game.done[key]) return; game.done[key]=true; }
+    game.xp += amount;
+    updateHUD();
+    if(msg) showToast(msg);
+  }
+  // XP por explorar laboratórios (uma vez por laboratório)
+  [['chairBtns','lab-cadeiras'],['surjBtns','lab-sobrejetiva'],['powBtns','lab-potencia'],['compStart','lab-composicao'],['relBtns','lab-relacoes'],['modBtns','lab-modulo']].forEach(function(pair){
+    var box=document.getElementById(pair[0]);
+    if(box) box.addEventListener('click', function(){ addXP(10, pair[1], '+10 XP · Laboratório explorado! 🔬'); });
+  });
+  var arrowBox=document.getElementById('arrowSvg'); if(arrowBox) arrowBox.addEventListener('click', function(){ addXP(10,'lab-setas','+10 XP · Você seguiu as setas! 🏹'); });
+  var sqrtBox=document.getElementById('sqrtRange'); if(sqrtBox) sqrtBox.addEventListener('input', function(){ addXP(10,'lab-raiz','+10 XP · Testando as inversas! ↩️'); });
+  var undoBox=document.getElementById('undoGo'); if(undoBox) undoBox.addEventListener('click', function(){ addXP(10,'lab-desfazer','+10 XP · Ida e volta testadas! 🔁'); });
+
+  /* Quizzes genéricos — com estrela, XP e tentar de novo */
+  document.querySelectorAll('[data-quiz]').forEach(function(q, qi){
+    var opts = q.querySelectorAll('.opt');
+    var ok = q.querySelector('.feedback.ok'), bad = q.querySelector('.feedback.bad');
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        var right = o.hasAttribute('data-ok');
+        opts.forEach(function(x){ x.classList.remove('right','wrong'); });
+        o.classList.add(right ? 'right' : 'wrong');
+        if(ok) ok.classList.toggle('show', right);
+        if(bad) bad.classList.toggle('show', !right);
+        if(right){
+          if(!game.done['quiz-'+qi]){ game.done['quiz-'+qi]=true; game.stars++; game.xp+=20; updateHUD(); showToast('+20 XP · Desafio vencido! ⭐ ('+game.stars+'/'+game.totalQuizzes+')'); }
+        } else {
+          showToast('Quase! Leia a dica e tente outra opção 💪');
+        }
+      });
+    });
+  });
+
+  /* Reveal passo a passo (exercícios) */
+  document.querySelectorAll('[data-reveal]').forEach(function(btn){
+    var card = btn.closest('.card');
+    btn.addEventListener('click', function(){
+      var hidden = card.querySelectorAll('.reveal-step:not(.show)');
+      // revela apenas os passos do bloco até o próximo botão (simplificação: revela o próximo oculto do card inteiro na ordem do botão)
+      var all = Array.prototype.slice.call(card.querySelectorAll('.reveal-step'));
+      var next = all.find(function(s){ return !s.classList.contains('show'); });
+      if(next){ next.classList.add('show'); next.scrollIntoView({behavior:'smooth', block:'center'}); if(typeof addXP==='function') addXP(5, 'reveal-'+Array.prototype.indexOf.call(document.querySelectorAll('.reveal-step'), next), '+5 XP · Passo do caderno revelado! ✍️'); }
+      if(!card.querySelector('.reveal-step:not(.show)')){ btn.disabled = true; btn.textContent = '✓ Todos os passos revelados'; }
+    });
+  });
+
+  /* ===== LAB CADEIRAS ===== */
+  var chairSvg = document.getElementById('chairSvg');
+  var chairVerdict = document.getElementById('chairVerdict');
+  var people = ['Ana','Bia','Caio','Duda'];
+  var scenes = {
+    ok:      { map:[0,1,2,3], cls:'ok',  txt:'✅ É FUNÇÃO — e é BIJETIVA! Cada pessoa em exatamente uma cadeira, nenhuma cadeira vazia nem dividida.' },
+    standing:{ map:[0,1,2,-1], cls:'bad', txt:'❌ NÃO é função: Duda ficou de pé — um elemento do domínio sem imagem alguma. Viola a Regra 1.' },
+    two:     { map:[0,1,2,2], cls:'bad', txt:'❌ NÃO é função: Caio e Duda disputam a mesma cadeira E Duda aparece em duas ligações ao mesmo tempo — um elemento do domínio com duas imagens. Viola a Regra 2 — é como “sentar em duas ou mais cadeiras simultaneamente”.' }
+  };
+  function drawChairs(sceneKey){
+    var sc = scenes[sceneKey];
+    var ns='http://www.w3.org/2000/svg';
+    chairSvg.innerHTML='';
+    function el(tag,attrs){ var e=document.createElementNS(ns,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); chairSvg.appendChild(e); return e; }
+    function txt(x,y,s,size,fill,anchor,weight){ var t=el('text',{x:x,y:y,'font-size':size||13,fill:fill||'#888','text-anchor':anchor||'middle','font-weight':weight||'400'}); t.textContent=s; return t; }
+    txt(52,18,'P · pessoas','12','#4f46e5','middle','700');
+    txt(288,18,'C · cadeiras','12','#0b8585','middle','700');
+    // setas primeiro
+    sc.map.forEach(function(c,pi){
+      if(c<0) return;
+      var y1=42+pi*42, y2=42+c*42;
+      var line=el('line',{x1:96,y1:y1,x2:244,y2:y2,stroke:'#4f46e5','stroke-width':2.5,'stroke-dasharray':'5 4',class:'arr-line'});
+      line.style.animation='dashmove 1s linear infinite';
+      var tri=el('path',{d:'M244 '+(y2)+' l-9 -4.5 v9 z',fill:'#4f46e5'});
+    });
+    people.forEach(function(p,pi){
+      var y=42+pi*42;
+      var g=el('g',{});
+      var circ=document.createElementNS(ns,'circle'); circ.setAttribute('cx',52); circ.setAttribute('cy',y); circ.setAttribute('r',19);
+      circ.setAttribute('fill', sc.map[pi]<0 ? '#fde8ee' : '#e6e4ff'); circ.setAttribute('stroke', sc.map[pi]<0 ? '#be3455' : '#4f46e5'); circ.setAttribute('stroke-width','2');
+      g.appendChild(circ);
+      var t=document.createElementNS(ns,'text'); t.setAttribute('x',52); t.setAttribute('y',y+4); t.setAttribute('font-size','11'); t.setAttribute('text-anchor','middle'); t.setAttribute('font-weight','700'); t.textContent=p; g.appendChild(t);
+      if(sc.map[pi]<0){ var s=document.createElementNS(ns,'text'); s.setAttribute('x',52); s.setAttribute('y',y+32); s.setAttribute('font-size','10'); s.setAttribute('text-anchor','middle'); s.setAttribute('fill','#be3455'); s.textContent='de pé!'; g.appendChild(s); }
+    });
+    for(var ci=0; ci<4; ci++){
+      var y=42+ci*42;
+      var count = sc.map.filter(function(m){return m===ci;}).length;
+      var r=el('rect',{x:262,y:y-17,width:52,height:34,rx:9,fill: count===0 ? '#f3f4f6' : (count>1 ? '#fde8ee' : '#e0f4f2'),stroke: count>1 ? '#be3455' : '#0b8585','stroke-width':'2'});
+      txt(288,y+1,'🪑','15','#333');
+      txt(288,y+13,'C'+(ci+1),'9','#666');
+      if(count===0) txt(288,y+30,'vazia','9','#999');
+      if(count>1) txt(288,y+30,'2 pessoas!','9','#be3455');
+    }
+    chairVerdict.className='verdict show '+sc.cls;
+    chairVerdict.textContent=sc.txt;
+  }
+  var dashStyle=document.createElement('style'); dashStyle.textContent='@keyframes dashmove{to{stroke-dashoffset:-9}}'; document.head.appendChild(dashStyle);
+  document.querySelectorAll('#chairBtns .btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#chairBtns .btn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); drawChairs(b.getAttribute('data-scene'));
+    });
+  });
+  drawChairs('ok');
+
+  /* ===== LAB SETAS A->B ===== */
+  var arrowSvg=document.getElementById('arrowSvg');
+  var arrowInfo=document.getElementById('arrowInfo');
+  var fmap={1:'a',2:'a',3:'b',4:'c'};
+  var Apos={1:45,2:90,3:135,4:180}, Bpos={a:35,b:75,c:115,d:155,e:195};
+  var seen={};
+  function drawArrows(active){
+    var ns='http://www.w3.org/2000/svg';
+    arrowSvg.innerHTML='';
+    function el(tag,attrs){ var e=document.createElementNS(ns,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); arrowSvg.appendChild(e); return e; }
+    function txt(x,y,s,size,fill,anchor,weight){ var t=el('text',{x:x,y:y,'font-size':size||13,fill:fill||'#888','text-anchor':anchor||'middle','font-weight':weight||'400'}); t.textContent=s; return t; }
+    txt(55,18,'A = {1,2,3,4}','12','#4f46e5','middle','700');
+    txt(285,18,'B = {a,b,c,d,e}','12','#0b8585','middle','700');
+    Object.keys(fmap).forEach(function(k){
+      var on = active && String(active)===k;
+      var l=el('line',{x1:82,y1:Apos[k],x2:252,y2:Bpos[fmap[k]],stroke: on ? '#be3455' : '#9aa3c7','stroke-width': on ? 4 : 2, opacity: on ? 1 : .55});
+      if(on){ l.setAttribute('stroke-dasharray','6 4'); l.style.animation='dashmove 1s linear infinite'; }
+      el('path',{d:'M252 '+Bpos[fmap[k]]+' l-9 -4.5 v9 z',fill: on ? '#be3455' : '#9aa3c7'});
+    });
+    Object.keys(Apos).forEach(function(k){
+      var c=el('circle',{cx:55,cy:Apos[k],r:17,fill:'#e6e4ff',stroke:'#4f46e5','stroke-width':'2',style:'cursor:pointer'});
+      var t=txt(55,Apos[k]+5,k,'14','#1c2340','middle','700'); t.style.cursor='pointer';
+      [c,t].forEach(function(node){ node.addEventListener('click', function(){ pickArrow(k); }); });
+    });
+    Object.keys(Bpos).forEach(function(k){
+      var inImg = Object.keys(seen).some(function(x){return fmap[x]===k;});
+      el('circle',{cx:285,cy:Bpos[k],r:17,fill: inImg ? '#ffe9b8' : '#f3f4f6',stroke: inImg ? '#b45309' : '#9aa3c7','stroke-width':'2'});
+      txt(285,Bpos[k]+5,k,'14','#1c2340','middle','700');
+    });
+    txt(170,222,'Im(f) descoberta: { '+Object.keys(Bpos).filter(function(k){return Object.keys(seen).some(function(x){return fmap[x]===k;});}).join(', ')+' }','12','#b45309','middle','700');
+  }
+  function pickArrow(k){
+    seen[k]=true; drawArrows(k);
+    arrowInfo.className='verdict show info';
+    arrowInfo.innerHTML='f('+k+') = <b>'+fmap[k]+'</b> — a seta de '+k+' pousou em “'+fmap[k]+'”. '+(Object.keys(seen).length===4 ? 'Você percorreu todo o domínio: Im(f) = {a, b, c}. Os elementos <b>d</b> e <b>e</b> nunca foram atingidos — por isso f <b>não é sobrejetiva</b>; e como f(1) = f(2) = a, ela também <b>não é injetiva</b>.' : 'Continue tocando nos outros elementos de A.');
+  }
+  drawArrows(null);
+
+  /* ===== LAB SOBREJETIVA ===== */
+  var surjVerdict=document.getElementById('surjVerdict');
+  var surjScene=document.getElementById('surjScene');
+  function drawSurj(n){
+    var chairs=['🪑','🪑','🪑'];
+    var peopleN=n;
+    var occ=[0,0,0];
+    for(var i=0;i<peopleN;i++){ occ[i%3]++; }
+    var html='';
+    for(var c=0;c<3;c++){ html += occ[c]===0 ? '🪑⬜ ' : (occ[c]===1 ? '🧑🪑 ' : '🧑🧑🪑 '); }
+    surjScene.textContent='';
+    surjScene.innerHTML=html.split(' ').filter(Boolean).map(function(s){return '<span style="margin:0 6px">'+s+'</span>';}).join('');
+    var empty = occ.filter(function(x){return x===0;}).length;
+    var shared = occ.filter(function(x){return x>1;}).length;
+    surjVerdict.className='verdict show '+(empty===0 ? 'ok' : 'bad');
+    if(n===2) surjVerdict.textContent='Com 2 pessoas e 3 cadeiras, sobra cadeira vazia ⇒ Im(f) ≠ C ⇒ NÃO é sobrejetiva (mas pode ser injetiva!).';
+    else if(n===3) surjVerdict.textContent='✅ 3 pessoas, 3 cadeiras, cada uma ocupada exatamente uma vez ⇒ sobrejetiva E injetiva: BIJETIVA!';
+    else surjVerdict.textContent='Com 5 pessoas e 3 cadeiras, todas as cadeiras estão ocupadas ⇒ é SOBREJETIVA — mas há cadeira dividida, logo NÃO é injetiva.';
+  }
+  document.querySelectorAll('#surjBtns .btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#surjBtns .btn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); drawSurj(parseInt(b.getAttribute('data-n'),10));
+    });
+  });
+  drawSurj(3);
+
+  /* ===== LAB x^n ===== */
+  var powSvg=document.getElementById('powSvg');
+  var powVerdict=document.getElementById('powVerdict');
+  function drawPow(n){
+    var ns='http://www.w3.org/2000/svg';
+    powSvg.innerHTML='';
+    function el(tag,attrs){ var e=document.createElementNS(ns,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); powSvg.appendChild(e); return e; }
+    function txt(x,y,s,size,fill,anchor,weight){ var t=el('text',{x:x,y:y,'font-size':size||12,fill:fill||'#888','text-anchor':anchor||'middle','font-weight':weight||'400'}); t.textContent=s; return t; }
+    el('line',{x1:20,y1:110,x2:320,y2:110,stroke:'#9aa3c7','stroke-width':1.5});
+    el('line',{x1:170,y1:15,x2:170,y2:205,stroke:'#9aa3c7','stroke-width':1.5});
+    txt(315,100,'x','12','#666','end'); txt(180,25,'y','12','#666');
+    var pts='';
+    for(var px=0; px<=300; px+=4){
+      var x=(px-150)/55;
+      var y=Math.pow(x,n)/6;
+      var sy=110 - y*55;
+      sy=Math.max(8, Math.min(212, sy));
+      pts += (20+px)+','+sy+' ';
+    }
+    el('polyline',{points:pts,fill:'none',stroke:'#4f46e5','stroke-width':3,'stroke-linejoin':'round'});
+    if(n%2===0){
+      el('circle',{cx:170-2*55,cy:110-(Math.pow(-2,n)/6)*55,r:5,fill:'#be3455'});
+      el('circle',{cx:170+2*55,cy:110-(Math.pow(2,n)/6)*55,r:5,fill:'#be3455'});
+      txt(60,32,'f(−2) = '+Math.pow(-2,n),'12','#be3455','middle','700');
+      txt(280,32,'f(2) = '+Math.pow(2,n),'12','#be3455','middle','700');
+      powVerdict.className='verdict show bad';
+      powVerdict.textContent='n = '+n+' (PAR): f(−2) = f(2) = '+Math.pow(2,n)+' ⇒ NÃO injetiva. E o gráfico nunca desce abaixo de y = 0 ⇒ negativos fora da imagem ⇒ NÃO sobrejetiva.';
+    } else {
+      powVerdict.className='verdict show ok';
+      powVerdict.textContent='n = '+n+' (ÍMPAR): o gráfico cruza todos os valores de y exatamente uma vez ⇒ INJETIVA e SOBREJETIVA — BIJETIVA! ✅';
+    }
+  }
+  document.querySelectorAll('#powBtns .btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#powBtns .btn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); drawPow(parseInt(b.getAttribute('data-n'),10));
+    });
+  });
+  drawPow(2);
+
+  /* ===== LAB COMPOSIÇÃO ===== */
+  var compA=document.getElementById('compA'), compB=document.getElementById('compB'), compC=document.getElementById('compC');
+  var compVerdict=document.getElementById('compVerdict'), compToken=document.getElementById('compToken');
+  var s1=document.getElementById('compStep1'), s2=document.getElementById('compStep2');
+  var startA=1, stage=0;
+  function compReset(a){
+    startA=a; stage=0;
+    compA.textContent=a; compB.textContent='?'; compC.textContent='?';
+    compToken.textContent='🔵 está em A';
+    s1.disabled=false; s2.disabled=true;
+    compVerdict.className='verdict'; compVerdict.textContent='';
+  }
+  document.querySelectorAll('#compStart .btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#compStart .btn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); compReset(parseInt(b.getAttribute('data-a').replace('−','-'),10));
+    });
+  });
+  s1.addEventListener('click', function(){
+    var v=startA+2; compB.textContent=v; stage=1;
+    compToken.textContent='🔵 viajou: A —f→ B';
+    s1.disabled=true; s2.disabled=false;
+    compVerdict.className='verdict show info';
+    compVerdict.innerHTML='f('+startA+') = '+startA+' + 2 = <b>'+v+'</b>. Agora o elemento está em B — falta aplicar g.';
+  });
+  s2.addEventListener('click', function(){
+    if(typeof addXP==='function') addXP(10,'lab-comp-viagem','+10 XP · Viagem A → B → C completa! 🔗');
+    var b=parseInt(compB.textContent,10); var v=3*b; compC.textContent=v; stage=2;
+    compToken.textContent='🔵 viajou: A —f→ B —g→ C 🎉';
+    s2.disabled=true;
+    compVerdict.className='verdict show ok';
+    compVerdict.innerHTML='g('+b+') = 3 · '+b+' = <b>'+v+'</b>. Portanto (g ∘ f)('+startA+') = <b>'+v+'</b> — confere com a fórmula direta 3x + 6 = '+(3*startA+6)+'. ✅';
+  });
+  document.getElementById('compReset').addEventListener('click', function(){ compReset(startA); });
+  compReset(1);
+
+  /* ===== LAB DESFAZER (inversa à esquerda) ===== */
+  var undoSvg=document.getElementById('undoSvg');
+  var undoVerdict=document.getElementById('undoVerdict');
+  var undoBroken=false, undoTimer=null;
+  function drawUndo(highlight, broken){
+    var ns='http://www.w3.org/2000/svg';
+    undoSvg.innerHTML='';
+    function el(tag,attrs){ var e=document.createElementNS(ns,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); undoSvg.appendChild(e); return e; }
+    function txt(x,y,s,size,fill,anchor,weight){ var t=el('text',{x:x,y:y,'font-size':size||12,fill:fill||'#888','text-anchor':anchor||'middle','font-weight':weight||'400'}); t.textContent=s; return t; }
+    txt(55,16,'A','13','#4f46e5','middle','700'); txt(285,16,'B','13','#0b8585','middle','700');
+    var Amap = broken ? {1:60,2:60,3:130} : {1:45,2:90,3:135};
+    var Apos={1:45,2:90,3:135}, Bpos={1:45,2:90,3:135};
+    [1,2,3].forEach(function(k){
+      var target = broken && k===2 ? 1 : k;
+      var on = highlight===k;
+      var l=el('line',{x1:82,y1:Apos[k],x2:252,y2:Bpos[target],stroke: on ? '#be3455' : '#4f46e5','stroke-width': on ? 4 : 2.5});
+      if(on){ l.setAttribute('stroke-dasharray','6 4'); l.style.animation='dashmove 1s linear infinite'; }
+      if(highlight===k){
+        var r=el('line',{x1:252,y1:Bpos[target]+14,x2:82,y2:Apos[k]+14,stroke:'#0b8585','stroke-width':3,'stroke-dasharray':'3 4'});
+        r.style.animation='dashmove 1s linear infinite reverse';
+        txt(170,Bpos[target]+30,'g volta','11','#0b8585','middle','700');
+      }
+    });
+    [1,2,3].forEach(function(k){
+      el('circle',{cx:55,cy:Apos[k],r:15,fill:'#e6e4ff',stroke:'#4f46e5','stroke-width':'2'});
+      txt(55,Apos[k]+4,'a'+k,'11','#1c2340','middle','700');
+      el('circle',{cx:285,cy:Bpos[k],r:15,fill:'#e0f4f2',stroke:'#0b8585','stroke-width':'2'});
+      txt(285,Bpos[k]+4,'b'+k,'11','#1c2340','middle','700');
+    });
+    txt(170,180, broken ? 'f(a₁) = f(a₂): a volta se perdeu!' : 'f injetiva: cada b tem no máximo uma origem','11.5','#666','middle','400');
+  }
+  drawUndo(null,false);
+  document.getElementById('undoGo').addEventListener('click', function(){
+    if(undoTimer) clearInterval(undoTimer);
+    var seq=[1,2,3], i=0;
+    undoVerdict.className='verdict show info';
+    undoVerdict.textContent='Aplicando f e depois g em cada elemento…';
+    drawUndo(seq[0], undoBroken);
+    undoTimer=setInterval(function(){
+      i++;
+      if(i<seq.length){ drawUndo(seq[i], undoBroken); }
+      else{
+        clearInterval(undoTimer); drawUndo(null, undoBroken);
+        undoVerdict.className='verdict show '+(undoBroken ? 'bad' : 'ok');
+        undoVerdict.textContent = undoBroken
+          ? '❌ Com f(a₁) = f(a₂), a função g não sabe se volta para a₁ ou para a₂: g ∘ f ≠ Id. Sem injetividade, NÃO há inversa à esquerda.'
+          : '✅ Cada elemento foi e voltou ao mesmo lugar: (g ∘ f)(a) = a para todo a — ou seja, g ∘ f = Id_A. É a Prop. 1.2.2 em ação!';
+      }
+    }, 1100);
+  });
+  document.getElementById('undoBreak').addEventListener('click', function(){
+    undoBroken=!undoBroken;
+    this.textContent = undoBroken ? 'Consertar: voltar à f injetiva' : 'Quebrar: juntar duas setas numa só saída';
+    drawUndo(null, undoBroken);
+    undoVerdict.className='verdict show '+(undoBroken ? 'bad' : 'info');
+    undoVerdict.textContent = undoBroken
+      ? 'Agora f(a₁) = f(a₂) = b₁: f deixou de ser injetiva. Aperte “Aplicar f, depois g” e veja a volta falhar.'
+      : 'f voltou a ser injetiva: cada b tem uma única origem possível. Aperte “Aplicar f, depois g”.';
+  });
+
+  /* ===== LAB RAIZ QUADRADA ===== */
+  var range=document.getElementById('sqrtRange');
+  function updSqrt(){
+    var y=parseInt(range.value,10);
+    var r=Math.sqrt(y);
+    var rs = (r % 1 === 0) ? String(r) : r.toFixed(2);
+    document.getElementById('sqrtVal').textContent=y;
+    document.getElementById('h1v').textContent=rs;
+    document.getElementById('h2v').textContent='−'+rs;
+    document.querySelector('.h1v2').textContent=rs;
+    document.querySelector('.h2v2').textContent='−'+rs;
+    document.querySelector('.f1v').textContent=y;
+    document.querySelector('.f2v').textContent=y;
+  }
+  range.addEventListener('input', updSqrt); updSqrt();
+
+  /* ===== LAB RELAÇÕES ===== */
+  var rels={
+    turma:{ rows:[['Reflexiva','✅','Cada aluno está na própria turma.'],['Simétrica','✅','Se Ana está na turma de Bia, Bia está na de Ana.'],['Transitiva','✅','Mesma turma de um colega da mesma turma = mesma turma.']], cls:'ok', txt:'✅ É RELAÇÃO DE EQUIVALÊNCIA! As “turmas” são exatamente as classes de equivalência — uma partição da escola.' },
+    irmao:{ rows:[['Reflexiva','❌','Ninguém é irmão de si mesmo!'],['Simétrica','✅','Se Ana é irmã de Bia, Bia é irmã de Ana.'],['Transitiva','✅','(entre irmãos de mesmos pais) a relação se propaga.']], cls:'bad', txt:'❌ NÃO é equivalência: falhou a REFLEXIVIDADE. Basta uma propriedade falhar!' },
+    alto:{ rows:[['Reflexiva','❌','Ninguém é mais alto que si mesmo.'],['Simétrica','❌','Se Ana é mais alta que Bia, Bia NÃO é mais alta que Ana.'],['Transitiva','✅','Mais alto que um mais alto = ainda mais alto.']], cls:'bad', txt:'❌ NÃO é equivalência: falham reflexividade e simetria. “Ser mais alto” é uma relação de ORDEM, não de equivalência.' },
+    amigo:{ rows:[['Reflexiva','⚠️','Depende da convenção (em geral, não contamos).'],['Simétrica','✅','Amizade mútua: se Ana é amiga de Bia, Bia é de Ana.'],['Transitiva','❌','Ana amiga de Bia e Bia amiga de Caio NÃO garante Ana amiga de Caio!']], cls:'bad', txt:'❌ NÃO é equivalência (em geral): a TRANSITIVIDADE falha. É a pegadinha clássica das provas!' }
+  };
+  var relTable=document.getElementById('relTable'), relVerdict=document.getElementById('relVerdict');
+  function drawRel(key){
+    var r=rels[key];
+    var html='<table class="mini"><tr><th>Propriedade</th><th>Vale?</th><th>Por quê</th></tr>';
+    r.rows.forEach(function(row){ html+='<tr><td><b>'+row[0]+'</b></td><td>'+row[1]+'</td><td>'+row[2]+'</td></tr>'; });
+    html+='</table>';
+    relTable.innerHTML=html;
+    relVerdict.className='verdict show '+r.cls;
+    relVerdict.textContent=r.txt;
+  }
+  document.querySelectorAll('#relBtns .btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#relBtns .btn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); drawRel(b.getAttribute('data-rel'));
+    });
+  });
+  drawRel('turma');
+
+  /* ===== LAB MÓDULO ===== */
+  var modClasses=document.getElementById('modClasses'), modVerdict=document.getElementById('modVerdict');
+  var palette=['#4f46e5','#0b8585','#b45309','#be3455','#7c3aed','#1e7d46'];
+  function drawMod(m){
+    var groups={};
+    for(var n=0;n<=11;n++){ var r=n%m; if(!groups[r]) groups[r]=[]; groups[r].push(n); }
+    var html='';
+    Object.keys(groups).sort(function(a,b){return a-b;}).forEach(function(r){
+      var color=palette[parseInt(r,10)%palette.length];
+      html+='<div class="classbox" style="border:2px solid '+color+';background:color-mix(in srgb, '+color+' 8%, transparent)"><b style="color:'+color+'">Classe de '+r+' · resto '+r+'</b> &nbsp; { '+groups[r].join(', ')+' } <span style="opacity:.75">(e continua: '+(12+parseInt(r,10))+', '+(12+parseInt(r,10)+m)+', …)</span></div>';
+    });
+    modClasses.innerHTML=html;
+    modVerdict.className='verdict show info';
+    modVerdict.textContent='Módulo '+m+': formaram-se exatamente '+m+' classes, sem sobreposição e cobrindo todos os números — uma partição de ℤ. O quociente é ℤ'+(m===2?'₂':m===3?'₃':m===4?'₄':'₆')+' = { '+'0̄, 1̄'+(m>2?', …':'')+' } com '+m+' elementos.';
+  }
+  document.querySelectorAll('#modBtns .btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#modBtns .btn').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); drawMod(parseInt(b.getAttribute('data-m'),10));
+    });
+  });
+  drawMod(3);
+
+  show(0);
+})();
+</script>
+</body>
+</html>
